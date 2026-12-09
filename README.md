@@ -3,6 +3,8 @@
 2027 시즌 **국내 메이저 + 해외 8대 메이저 마라톤 일정·접수 D-day** 모바일 웹앱(PWA) 프로토타입입니다.
 빌드 도구 없이 순수 정적 파일로만 동작해서, 폴더를 그대로 GitHub Pages·Cloudflare Pages·Netlify에 올리면 바로 서비스됩니다.
 
+**▶ 운영 중인 사이트: <https://gazuang10.github.io/marathon-radar/>** (GitHub Pages, `main` 브랜치 루트)
+
 ---
 
 ## 폴더 구조
@@ -20,7 +22,8 @@ projects/marathon-radar/
 ├── icon-192.png               # PWA 아이콘 192px
 ├── icon-512.png               # PWA 아이콘 512px
 ├── icon-512-maskable.png      # 마스커블 아이콘
-├── robots.txt                 # 검색 로봇 허용
+├── robots.txt                 # 검색 로봇 허용 + sitemap 등록
+├── sitemap.xml                # 검색엔진 사이트맵
 └── README.md
 ```
 
@@ -37,25 +40,27 @@ python3 -m http.server 8000
 
 ## 무료 배포
 
-### GitHub Pages
+### GitHub Pages (현재 사용 중)
+이 저장소는 이미 <https://gazuang10.github.io/marathon-radar/> 로 배포되어 있습니다.
+`main` 브랜치에 푸시하면 30초~1분 안에 자동 반영됩니다(Settings → Pages → Source: `Deploy from a branch` → `main` / `root`).
+
+새 계정에 처음 올릴 때는:
 ```bash
-cd projects/marathon-radar
-git init && git add . && git commit -m "마라톤 레이더 2027 프로토타입"
+git init && git add . && git commit -m "마라톤 레이더 2027"
 git branch -M main
 git remote add origin https://github.com/<계정>/<저장소>.git
 git push -u origin main
 ```
-저장소 → Settings → Pages → Source: `Deploy from a branch` → `main` / `root` 선택.
 
 ### Cloudflare Pages
 대시보드 → Workers & Pages → Create → Pages → **Upload assets**로 이 폴더를 그대로 업로드
 (또는 Git 저장소 연결, Build command 없음 / Output directory `/`).
 
-### 배포 후 꼭 바꿀 것
-1. `index.html`의 주석 처리된 `<link rel="canonical">`에 실제 도메인 입력
-2. OG 이미지(`og:image`)를 `https://<도메인>/icon-512.png` 절대 주소로 변경
-3. `robots.txt`의 Sitemap 주석 해제 + `sitemap.xml` 추가(도메인 확정 후)
-4. Google Search Console / 네이버 서치어드바이저에 사이트 등록
+### 배포 후 체크리스트
+1. ~~`index.html`의 canonical·`og:url`에 실제 도메인 입력~~ → `https://gazuang10.github.io/marathon-radar/` 반영 완료
+2. ~~OG 이미지(`og:image`)를 절대 주소로 변경~~ → `https://gazuang10.github.io/marathon-radar/icon-512.png` 반영 완료
+3. ~~`robots.txt`의 Sitemap 주석 해제 + `sitemap.xml` 추가~~ → `sitemap.xml` 추가, `robots.txt`에 Sitemap 등록 완료
+4. Google Search Console / 네이버 서치어드바이저에 사이트 등록 (남은 작업 — 소유 확인 메타태그나 HTML 파일을 받아오면 이 저장소에 넣어 인증)
 
 ## 데이터 수정 방법 (`data/races.js`)
 
