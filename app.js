@@ -741,7 +741,7 @@
   })();
 
   var REVIEW_SELECT = 'select=id,race_id,nickname,rating,comment,created_at';
-  var REVIEW_LIMIT = 500;
+  var REVIEW_LIMIT = 1000;
 
   var reviews = {
     byRace: {},
@@ -1435,6 +1435,21 @@
       updateReviewCounters();
       var msg = $('reviewMsg');
       if (msg && msg.textContent) showReviewMsg('', '');
+    });
+
+    $('sheetInner').addEventListener('keydown', function (e) {
+      var el = e.target;
+      if (!el || !el.classList || !el.classList.contains('star-btn')) return;
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      var delta = (e.key === 'ArrowRight' || e.key === 'ArrowUp') ? 1 : -1;
+      reviewForm.star = Math.min(5, Math.max(1, (reviewForm.star || 1) + delta));
+      paintStarPicker();
+      var picker = $('starPicker');
+      if (picker) {
+        var target = picker.querySelector('[data-star="' + reviewForm.star + '"]');
+        if (target) target.focus();
+      }
     });
 
     $('adToggle').addEventListener('click', function () {
