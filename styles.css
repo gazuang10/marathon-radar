@@ -695,6 +695,58 @@ body.ads-off { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
   letter-spacing: 0.01em;
 }
 
+/* 코스 자전거도로 뱃지 */
+.bike-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bike-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.bike-badge.bp-included {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent-text) 38%, transparent);
+}
+.bike-badge.bp-road {
+  color: var(--muted);
+  background: var(--gray-soft);
+  border-color: var(--line);
+}
+.bike-badge.bp-unknown {
+  color: var(--muted);
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+  font-weight: 700;
+}
+.bike-note { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+
+.tl-bike {
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-text) 30%, transparent);
+  border-radius: 999px;
+  padding: 1px 6px;
+  line-height: 1.5;
+}
+
+.chip-row--bike { padding-top: 6px; }
+.chip-row--bike .chip.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
 .status-pill {
   flex: none;
   display: inline-flex;

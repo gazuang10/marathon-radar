@@ -25,10 +25,18 @@
 
   var COURSE_LABEL = { '풀': '풀코스', '하프': '하프', '10K': '10km', '5K': '5km' };
 
+  // 코스에 자전거도로 포함 여부
+  var BIKE_META = {
+    included: { label: '🚲 자전거도로 포함', cls: 'bp-included' },
+    road:     { label: '🏙️ 일반 도로 코스', cls: 'bp-road' },
+    unknown:  { label: '❔ 코스 미확인', cls: 'bp-unknown' }
+  };
+
   var state = {
     region: 'all',
     status: 'all',
     courses: [],
+    bikeOnly: false,
     q: '',
     view: 'list',
     sort: 'urgency'
@@ -301,10 +309,14 @@
       if (!hit) return false;
     }
 
+    if (state.bikeOnly && race.bikePath !== 'included') return false;
+
     if (state.q) {
       var hay = [
         race.name, race.shortName, race.en, race.city, race.country,
         race.tier, race.venue, (race.courses || []).join(' '),
+        race.bikePathNote,
+        (race.bikePath === 'included' ? '자전거도로 자전거길' : (race.bikePath === 'road' ? '일반 도로' : '')),
         (race.notes || []).join(' ')
       ].join(' ').toLowerCase();
       if (hay.indexOf(state.q) === -1) return false;
@@ -371,6 +383,23 @@
     };
   }
 
+  function bikeMeta(race) {
+    return BIKE_META[race.bikePath] || BIKE_META.unknown;
+  }
+
+  function bikeBadgeHTML(race, withNote) {
+    var meta = bikeMeta(race);
+    var tip = meta.label + (race.bikePathNote ? ' · ' + race.bikePathNote : '');
+    var note = withNote && race.bikePathNote ? '<span class="bike-note">' + esc(race.bikePathNote) + '</span>' : '';
+    return '<div class="bike-row"><span class="bike-badge ' + meta.cls + '" title="' + esc(tip) + '">' + esc(meta.label) + '</span>' + note + '</div>';
+  }
+
+  function bikeChipHTML(race) {
+    if (race.bikePath !== 'included') return '';
+    var tip = '자전거도로 포함' + (race.bikePathNote ? ' · ' + race.bikePathNote : '');
+    return '<span class="tl-bike" title="' + esc(tip) + '">🚲</span>';
+  }
+
   function cardHTML(race, now) {
     var meta = STATUS_META[race._status];
     var dday = ddayText(race.date, now);
@@ -403,6 +432,7 @@
       +   '<span class="' + ddayClass + '">' + esc(dday) + '</span>'
       + '</div>'
       + '<div class="card-meta">' + dateCell + placeCell + '</div>'
+      + bikeBadgeHTML(race, race.bikePath === 'included')
       + '<div class="card-foot">'
       +   '<div class="course-chips">' + courseList(race).map(function (c) {
             return '<span class="course-chip">' + esc(c) + '</span>';
@@ -444,6 +474,7 @@
           + '<div class="' + dateCls + '"><b>' + pad(d.getDate()) + '</b><span>' + WEEKDAYS[d.getDay()] + '요일</span></div>'
           + '<button class="tl-body" type="button" data-id="' + esc(race.id) + '">'
           +   '<div class="tl-body-top"><strong>' + esc(race.shortName || race.name) + '</strong>'
+          +     bikeChipHTML(race)
           +     '<span class="status-pill ' + meta.cls + '">' + esc(meta.label) + '</span></div>'
           +   '<p>' + esc(race.city) + (race.region === 'world' ? ' · ' + esc(race.country) : '')
           +     (summary ? ' · ' + esc(summary) : '') + ' · ' + esc(ddayText(race.date, now)) + '</p>'
@@ -466,6 +497,7 @@
               + '<div class="tl-date"><b>TBA</b><span>2027</span></div>'
               + '<button class="tl-body" type="button" data-id="' + esc(race.id) + '">'
               +   '<div class="tl-body-top"><strong>' + esc(race.shortName || race.name) + '</strong>'
+              +     bikeChipHTML(race)
               +     '<span class="status-pill ' + meta.cls + '">' + esc(meta.label) + '</span></div>'
               +   '<p class="tl-tba-note">' + esc(race.expectedDate || '시기 미정') + ' 예정 · 접수 ' + esc(race.expectedReg || '미정') + '</p>'
               + '</button>'
@@ -545,6 +577,10 @@
       var on = state.courses.indexOf(btn.getAttribute('data-course')) !== -1;
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('#bikeRow .chip').forEach(function (btn) {
+      btn.classList.toggle('is-active', state.bikeOnly);
+      btn.setAttribute('aria-pressed', state.bikeOnly ? 'true' : 'false');
     });
     document.querySelectorAll('.view-btn').forEach(function (btn) {
       var on = btn.getAttribute('data-view') === state.view;
@@ -789,6 +825,8 @@
       +     '<small>' + esc(race.city) + (race.region === 'world' ? ', ' + esc(race.country) : '') + '</small></dd></div>'
       +   '<div class="meta-cell"><dt>종목</dt><dd>' + esc(courseList(race).join(' · ')) + '</dd></div>'
       +   '<div class="meta-cell"><dt>구분</dt><dd>' + esc(race.label) + '</dd></div>'
+      +   '<div class="meta-cell is-wide"><dt>코스 자전거도로</dt><dd><span class="bike-badge ' + bikeMeta(race).cls + '">' + esc(bikeMeta(race).label) + '</span>'
+      +     (race.bikePathNote ? '<small>' + esc(race.bikePathNote) + '</small>' : '') + '</dd></div>'
       + '</dl>'
       + '<section class="sheet-section"><h3>접수 일정</h3><div class="reg-list">' + (rows || '<div class="reg-item"><div class="reg-item-top"><strong>접수 정보 없음</strong></div></div>') + deadlineRows + '</div></section>'
       + fees
@@ -938,6 +976,13 @@
       });
     });
 
+    document.querySelectorAll('#bikeRow .chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.bikeOnly = !state.bikeOnly;
+        render();
+      });
+    });
+
     var search = $('searchInput');
     search.addEventListener('input', function () {
       state.q = search.value.trim().toLowerCase();
@@ -960,6 +1005,7 @@
       state.region = 'all';
       state.status = 'all';
       state.courses = [];
+      state.bikeOnly = false;
       state.q = '';
       search.value = '';
       state.sort = 'urgency';
