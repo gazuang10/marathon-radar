@@ -935,9 +935,9 @@
     if (!picker) return;
     var btns = picker.querySelectorAll('.star-btn');
     for (var i = 0; i < btns.length; i++) {
-      var on = (i + 1) <= reviewForm.star;
-      btns[i].classList.toggle('is-on', on);
-      btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      var value = i + 1;
+      btns[i].classList.toggle('is-on', value <= reviewForm.star);
+      btns[i].setAttribute('aria-checked', value === reviewForm.star ? 'true' : 'false');
     }
     var label = $('starLabel');
     if (label) {
