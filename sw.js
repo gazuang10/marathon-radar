@@ -1,5 +1,5 @@
 /* 마라톤 레이더 — 오프라인 캐시 (PWA) */
-const CACHE = 'marathon-radar-v5';
+const CACHE = 'marathon-radar-v6';
 const ASSETS = [
   './',
   './index.html',

@@ -36,7 +36,7 @@
     region: 'all',
     status: 'all',
     courses: [],
-    bikeOnly: false,
+    bikeExclude: false,
     q: '',
     view: 'list',
     sort: 'urgency'
@@ -309,7 +309,8 @@
       if (!hit) return false;
     }
 
-    if (state.bikeOnly && race.bikePath !== 'included') return false;
+    // 자전거도로 포함이 확인된 코스는 제외 (코스 미확인은 ❔ 뱃지와 함께 표시)
+    if (state.bikeExclude && race.bikePath === 'included') return false;
 
     if (state.q) {
       var hay = [
@@ -580,8 +581,8 @@
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     document.querySelectorAll('#bikeRow .chip').forEach(function (btn) {
-      btn.classList.toggle('is-active', state.bikeOnly);
-      btn.setAttribute('aria-pressed', state.bikeOnly ? 'true' : 'false');
+      btn.classList.toggle('is-active', state.bikeExclude);
+      btn.setAttribute('aria-pressed', state.bikeExclude ? 'true' : 'false');
     });
     document.querySelectorAll('.view-btn').forEach(function (btn) {
       var on = btn.getAttribute('data-view') === state.view;
@@ -1330,7 +1331,7 @@
 
     document.querySelectorAll('#bikeRow .chip').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.bikeOnly = !state.bikeOnly;
+        state.bikeExclude = !state.bikeExclude;
         render();
       });
     });
@@ -1357,7 +1358,7 @@
       state.region = 'all';
       state.status = 'all';
       state.courses = [];
-      state.bikeOnly = false;
+      state.bikeExclude = false;
       state.q = '';
       search.value = '';
       state.sort = 'urgency';
