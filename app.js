@@ -1178,6 +1178,15 @@
 
   var sheetRaceId = null;
 
+  function scrollSheetTo(el) {
+    var sheet = $('sheet');
+    var inner = $('sheetInner');
+    var scrollable = (sheet && sheet.scrollHeight > sheet.clientHeight + 4) ? sheet : inner;
+    if (!el || !scrollable) return;
+    var top = el.getBoundingClientRect().top - scrollable.getBoundingClientRect().top + scrollable.scrollTop - 12;
+    scrollable.scrollTop = Math.max(0, top);
+  }
+
   function openSheet(id, opts) {
     var race = findRace(id);
     if (!race) return;
@@ -1189,6 +1198,8 @@
     var now = new Date();
     $('sheetInner').innerHTML = sheetHTML(race, now);
     $('sheetInner').scrollTop = 0;
+    var sheetScroll = $('sheet');
+    if (sheetScroll) sheetScroll.scrollTop = 0;
     paintStarPicker();
     updateReviewCounters();
 
@@ -1205,9 +1216,8 @@
 
     if (opts && opts.focusReview) {
       var sec = $('reviewSection');
-      var inner = $('sheetInner');
-      if (sec && inner) {
-        inner.scrollTop += (sec.getBoundingClientRect().top - inner.getBoundingClientRect().top) - 12;
+      if (sec) {
+        window.setTimeout(function () { scrollSheetTo(sec); }, 40);
       }
     }
 
