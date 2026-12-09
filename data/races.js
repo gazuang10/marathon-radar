@@ -259,7 +259,7 @@ window.MARATHON_DATA = {
       venue: "경북 경주",
       courses: ["풀", "하프"],
       bikePath: "unknown",
-      bikePathNote: "자전거도로 여부 미확인",
+      bikePathNote: "북천·형산강 하천 구간 경유 · 노면 미확인",
       bikePathSource: "공식 코스도는 이미지로만 공개 · 북천·형산강 하천 구간을 지나지만 노면(자전거도로/도로) 표기 확인 불가",
       fees: [],
       officialUrl: null,
