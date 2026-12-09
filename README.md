@@ -1,0 +1,120 @@
+# 🏃 마라톤 레이더 (Marathon Radar)
+
+2027 시즌 **국내 메이저 + 해외 8대 메이저 마라톤 일정·접수 D-day** 모바일 웹앱(PWA) 프로토타입입니다.
+빌드 도구 없이 순수 정적 파일로만 동작해서, 폴더를 그대로 GitHub Pages·Cloudflare Pages·Netlify에 올리면 바로 서비스됩니다.
+
+---
+
+## 폴더 구조
+
+```
+projects/marathon-radar/
+├── index.html                 # 화면 구조 + SEO 메타(OG, JSON-LD)
+├── styles.css                 # 디자인 시스템(다크/라이트 테마, 카드, 타임라인, 바텀시트)
+├── app.js                     # 상태 계산·필터·검색·타임라인·상세모달·캘린더(.ics)
+├── data/
+│   └── races.js               # ★ 대회 데이터 (여기만 고치면 목록이 바뀝니다)
+├── manifest.json              # PWA 매니페스트(홈 화면 추가)
+├── sw.js                      # 오프라인 캐시 서비스 워커
+├── icon.svg                   # 벡터 아이콘
+├── icon-192.png               # PWA 아이콘 192px
+├── icon-512.png               # PWA 아이콘 512px
+├── icon-512-maskable.png      # 마스커블 아이콘
+├── robots.txt                 # 검색 로봇 허용
+└── README.md
+```
+
+## 로컬에서 열기
+
+- **가장 간단히:** `index.html` 파일을 브라우저로 열면 됩니다(`file://`에서도 동작).
+- **PWA·서비스워커까지 확인:** 로컬 서버로 열어야 합니다.
+
+```bash
+cd projects/marathon-radar
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000
+```
+
+## 무료 배포
+
+### GitHub Pages
+```bash
+cd projects/marathon-radar
+git init && git add . && git commit -m "마라톤 레이더 2027 프로토타입"
+git branch -M main
+git remote add origin https://github.com/<계정>/<저장소>.git
+git push -u origin main
+```
+저장소 → Settings → Pages → Source: `Deploy from a branch` → `main` / `root` 선택.
+
+### Cloudflare Pages
+대시보드 → Workers & Pages → Create → Pages → **Upload assets**로 이 폴더를 그대로 업로드
+(또는 Git 저장소 연결, Build command 없음 / Output directory `/`).
+
+### 배포 후 꼭 바꿀 것
+1. `index.html`의 주석 처리된 `<link rel="canonical">`에 실제 도메인 입력
+2. OG 이미지(`og:image`)를 `https://<도메인>/icon-512.png` 절대 주소로 변경
+3. `robots.txt`의 Sitemap 주석 해제 + `sitemap.xml` 추가(도메인 확정 후)
+4. Google Search Console / 네이버 서치어드바이저에 사이트 등록
+
+## 데이터 수정 방법 (`data/races.js`)
+
+대회 하나가 객체 하나입니다. 새 대회는 배열에 복사해서 추가하면 목록·타임라인·상세·캘린더에 자동 반영됩니다.
+
+```js
+{
+  id: "daegu-2027",              // 고유 ID (공유 링크 #race-id 로도 사용)
+  name: "대구마라톤",
+  shortName: "대구마라톤",        // 배너·타임라인용 짧은 이름
+  en: "Daegu Marathon",
+  flag: "🇰🇷",
+  region: "kr",                  // "kr" | "world"
+  city: "대구", country: "대한민국",
+  tier: "골드라벨", label: "Gold Label",
+  date: "2027-02-28",            // null 이면 '일정 미발표'
+  startTime: "08:00",            // 모르면 null
+  venue: "대구 국채보상공원",
+  courses: ["풀", "10K", "5K"],  // 풀 | 하프 | 10K | 5K
+  fees: [["풀", "90,000원"]],
+  officialUrl: "https://daegumarathon.daegu.go.kr",
+  officialLabel: "daegumarathon.daegu.go.kr",
+  summary: "한 줄 소개",
+  regs: [                        // 접수 일정(자동으로 접수중/임박/예정/마감 계산)
+    { course: "풀", label: "2차 접수", start: "2026-11-23T10:00", end: "2026-11-24T23:59", note: "결제 11.25~27" }
+  ],
+  deadlines: [ { label: "참가 취소(환불) 접수 마감", at: "2026-11-30T14:00" } ],
+  notes: ["체크 포인트1", "체크 포인트2"],
+  statusFixed: "closed",         // 접수 기간을 공개하지 않는 대회만: open|soon|upcoming|closed|tba
+  regHint: "일반 추첨 마감 · 자선 엔트리만 가능"
+}
+```
+
+- 접수 상태는 **오늘 날짜로 매번 다시 계산**됩니다. `start`가 지나고 `end` 전이면 `접수중`, 14일 안에 시작하면 `접수임박`, 그 뒤는 `접수예정`, 다 지나면 `마감`.
+- 시각은 한국 시간(KST) 기준으로 입력합니다. 캘린더 링크·.ics는 UTC로 자동 변환됩니다.
+- `data.updatedAt`과 `sourceNote`의 기준일도 함께 갱신하세요.
+
+## 광고(수익화) 넣는 위치
+
+| 슬롯 | 위치 | HTML |
+|---|---|---|
+| 상단 배너 | 하이라이트 배너 바로 아래 | `.ad-slot--top` |
+| 인피드 | 리스트 3번째 카드 뒤(JS가 이동) | `.ad-slot--feed` |
+| 하단 스티키 | 화면 하단 고정 | `.ad-sticky` |
+
+- 실제 애드센스 코드는 각 `<!-- 애드센스 ... 삽입 위치 -->` 주석 자리에 `<ins class="adsbygoogle">` 스크립트를 넣으면 됩니다.
+- 우측 상단 **광고 미리보기 ON/OFF** 토글로 슬롯 배치를 바로 확인할 수 있습니다(설정은 브라우저에 저장).
+- 애드센스 승인 전에는 러닝용품 제휴 링크(쿠팡파트너스 등)로 같은 자리를 채워도 됩니다.
+
+## 기능 요약
+
+- 상단 하이라이트 배너: 가장 임박한 접수 일정 + D-day, 마감 임박 공지(예: 서울마라톤 취소 마감)
+- 필터: 지역(전체/국내/해외 8대) · 접수 상태 · 종목 칩(다중 선택) · 실시간 검색 · 정렬(접수 임박순/대회일순)
+- 보기 전환: 리스트 / 월별 타임라인
+- 상세 바텀시트: 대회일·장소·종목·참가비·접수 일정·체크 포인트, 공식 사이트 링크,
+  구글 캘린더 추가(대회일/접수일), `.ics` 저장(접수일은 30분 전 알람 포함), 공유/링크 복사
+- 다크/라이트 테마, PWA(홈 화면 추가 + 오프라인 캐시), 공유 딥링크(`#race-daegu-2027`)
+
+## 주의
+
+- 일정·참가비는 2026-12-09 확인 기준이며 주최 측 사정으로 바뀔 수 있습니다. 화면 하단에도 공식 확인 안내를 넣어 두었습니다.
+- 실제 서비스 전에는 각 대회 공식 페이지에서 접수 기간을 한 번 더 확인하고 `data/races.js`를 갱신하세요.
