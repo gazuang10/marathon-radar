@@ -433,6 +433,7 @@
       + '</div>'
       + '<div class="card-meta">' + dateCell + placeCell + '</div>'
       + bikeBadgeHTML(race, race.bikePath === 'included')
+      + '<div class="card-review">' + ratingChipHTML(race) + '</div>'
       + '<div class="card-foot">'
       +   '<div class="course-chips">' + courseList(race).map(function (c) {
             return '<span class="course-chip">' + esc(c) + '</span>';
@@ -729,6 +730,334 @@
     }, 1200);
   }
 
+  /* ── 러너 리뷰 (Supabase REST) ─────────────────────────── */
+  var SUPABASE = (function () {
+    var o = window.MR_SUPABASE || {};
+    return {
+      url: String(o.url || 'https://vnxfwamcbuddcdswamkb.supabase.co').replace(/\/+$/, ''),
+      key: o.key || 'sb_publishable_hGAKlnP7V6z7k6tJL2Drew_25OzmMq9',
+      table: o.table || 'race_reviews'
+    };
+  })();
+
+  var REVIEW_SELECT = 'select=id,race_id,nickname,rating,comment,created_at';
+  var REVIEW_LIMIT = 500;
+
+  var reviews = {
+    byRace: {},
+    loaded: false,
+    loading: false,
+    error: null
+  };
+
+  var reviewForm = { star: 0, submitting: false };
+
+  function sbHeaders(extra) {
+    var h = {
+      'apikey': SUPABASE.key,
+      'Authorization': 'Bearer ' + SUPABASE.key
+    };
+    if (extra) {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) h[k] = extra[k];
+      }
+    }
+    return h;
+  }
+
+  function reviewEndpoint(query) {
+    return SUPABASE.url + '/rest/v1/' + SUPABASE.table + (query ? '?' + query : '');
+  }
+
+  function setReviewRows(rows) {
+    var map = {};
+    (rows || []).forEach(function (row) {
+      if (!row || !row.race_id) return;
+      (map[row.race_id] || (map[row.race_id] = [])).push(row);
+    });
+    reviews.byRace = map;
+  }
+
+  function indexReview(row) {
+    if (!row || !row.race_id) return;
+    var list = reviews.byRace[row.race_id] || (reviews.byRace[row.race_id] = []);
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].id) === String(row.id)) { list[i] = row; return; }
+    }
+    list.unshift(row);
+  }
+
+  function loadReviews() {
+    if (reviews.loading) return;
+    reviews.loading = true;
+    reviews.error = null;
+    render();
+
+    fetch(reviewEndpoint(REVIEW_SELECT + '&order=created_at.desc&limit=' + REVIEW_LIMIT), {
+      headers: sbHeaders(),
+      cache: 'no-store'
+    }).then(function (res) {
+      if (!res.ok) {
+        var err = new Error('review_http_' + res.status);
+        err.status = res.status;
+        throw err;
+      }
+      return res.json();
+    }).then(function (rows) {
+      setReviewRows(rows);
+      reviews.loading = false;
+      reviews.loaded = true;
+      reviews.error = null;
+      render();
+      refreshSheetReviews();
+    }).catch(function (err) {
+      reviews.loading = false;
+      reviews.loaded = true;
+      reviews.error = (err && err.status) ? err.status : 'network';
+      render();
+      refreshSheetReviews();
+    });
+  }
+
+  function ratingOf(raceId) {
+    var list = reviews.byRace[raceId] || [];
+    if (!list.length) return null;
+    var sum = 0;
+    for (var i = 0; i < list.length; i++) sum += Number(list[i].rating) || 0;
+    return { avg: sum / list.length, count: list.length };
+  }
+
+  function fmtAvg(n) {
+    return (Math.round((Number(n) || 0) * 10) / 10).toFixed(1);
+  }
+
+  function starGlyph(v) {
+    var n = Math.max(0, Math.min(5, Math.round(Number(v) || 0)));
+    var out = '';
+    for (var i = 0; i < 5; i++) out += (i < n ? '★' : '☆');
+    return out;
+  }
+
+  function fmtReviewDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+  }
+
+  function ratingChipHTML(race) {
+    var s = ratingOf(race.id);
+    if (s) {
+      return '<span class="review-chip is-rated" data-review-jump="1" title="' + esc('평균 ' + fmtAvg(s.avg) + '점 · 리뷰 ' + s.count + '개') + '">'
+        + '<b>★ ' + esc(fmtAvg(s.avg)) + '</b><span>(' + s.count + ')</span></span>';
+    }
+    var tip = reviews.error ? '리뷰를 불러오지 못했어요' : '아직 리뷰가 없어요. 첫 리뷰를 남겨 보세요';
+    return '<span class="review-chip' + (reviews.error ? ' is-off' : '') + '" data-review-jump="1" title="' + esc(tip) + '">☆ 리뷰 남기기</span>';
+  }
+
+  function reviewItemHTML(row) {
+    var rating = Number(row.rating) || 0;
+    return '<article class="review-item">'
+      + '<div class="review-item-top">'
+      +   '<strong class="review-nick">' + esc(row.nickname) + '</strong>'
+      +   '<span class="review-stars" role="img" aria-label="' + esc(rating + '점') + '">' + esc(starGlyph(rating)) + '</span>'
+      +   '<time class="review-date" datetime="' + esc(row.created_at || '') + '">' + esc(fmtReviewDate(row.created_at)) + '</time>'
+      + '</div>'
+      + '<p class="review-body">' + esc(row.comment) + '</p>'
+      + '</article>';
+  }
+
+  function reviewHeadHTML(raceId) {
+    if (reviews.error) {
+      return '<div class="review-status is-error"><span>리뷰를 불러오지 못했어요.</span>'
+        + ' <button type="button" class="mini-btn" data-act="reviews-retry">다시 시도</button></div>';
+    }
+    if (reviews.loading && !reviews.loaded) {
+      return '<div class="review-status">리뷰를 불러오는 중…</div>';
+    }
+    var s = ratingOf(raceId);
+    if (!s) return '<div class="review-status">아직 리뷰가 없어요. 첫 번째 리뷰를 남겨 주세요.</div>';
+    return '<div class="review-summary">'
+      + '<b class="review-avg-num">' + esc(fmtAvg(s.avg)) + '</b>'
+      + '<span class="review-stars" role="img" aria-label="' + esc('평균 ' + fmtAvg(s.avg) + '점 (5점 만점)') + '">' + esc(starGlyph(s.avg)) + '</span>'
+      + '<small>리뷰 ' + s.count + '개</small>'
+      + '</div>';
+  }
+
+  function reviewListHTML(raceId) {
+    if (reviews.error) return '';
+    var list = reviews.byRace[raceId] || [];
+    if (!list.length) return '';
+    return list.map(reviewItemHTML).join('');
+  }
+
+  function reviewFormHTML() {
+    var stars = '';
+    for (var i = 1; i <= 5; i++) {
+      stars += '<button type="button" class="star-btn" data-star="' + i + '" role="radio" aria-checked="false" aria-label="' + i + '점">★</button>';
+    }
+    return '<form class="review-form" id="reviewForm" novalidate>'
+      + '<p class="review-form-title">리뷰 남기기</p>'
+      + '<div class="star-picker" id="starPicker" role="radiogroup" aria-label="별점 선택">' + stars + '</div>'
+      + '<p class="star-label" id="starLabel">별점을 선택해 주세요</p>'
+      + '<label class="review-field"><span>닉네임</span>'
+      +   '<input id="reviewNickname" type="text" maxlength="20" placeholder="1~20자" autocomplete="off" enterkeyhint="next">'
+      +   '<em class="field-count" id="nickCount">0/20</em></label>'
+      + '<label class="review-field"><span>한줄평</span>'
+      +   '<textarea id="reviewComment" rows="3" maxlength="300" placeholder="2~300자 · 어떻게 달렸는지 한 줄로 남겨 주세요"></textarea>'
+      +   '<em class="field-count" id="commentCount">0/300</em></label>'
+      + '<p class="review-msg" id="reviewMsg" role="status" aria-live="polite"></p>'
+      + '<button class="btn btn--primary btn--wide review-submit" id="reviewSubmit" type="submit">리뷰 등록</button>'
+      + '<p class="review-note">닉네임과 한줄평은 이 페이지에 공개되며, 등록 후에는 수정·삭제할 수 없습니다.</p>'
+      + '</form>';
+  }
+
+  function reviewSectionHTML(race) {
+    return '<section class="sheet-section review-section" id="reviewSection">'
+      + '<h3>러너 리뷰</h3>'
+      + '<div class="review-head" id="reviewHead">' + reviewHeadHTML(race.id) + '</div>'
+      + '<div class="review-list" id="reviewList">' + reviewListHTML(race.id) + '</div>'
+      + reviewFormHTML()
+      + '</section>';
+  }
+
+  function refreshSheetReviews() {
+    if (!sheetRaceId) return;
+    var head = $('reviewHead');
+    var list = $('reviewList');
+    if (!head || !list) return;
+    head.innerHTML = reviewHeadHTML(sheetRaceId);
+    list.innerHTML = reviewListHTML(sheetRaceId);
+  }
+
+  function paintStarPicker() {
+    var picker = $('starPicker');
+    if (!picker) return;
+    var btns = picker.querySelectorAll('.star-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = (i + 1) <= reviewForm.star;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    var label = $('starLabel');
+    if (label) {
+      var words = { 1: '아쉬워요', 2: '그저 그래요', 3: '괜찮아요', 4: '좋았어요', 5: '최고예요' };
+      label.textContent = reviewForm.star
+        ? reviewForm.star + '점 · ' + words[reviewForm.star]
+        : '별점을 선택해 주세요';
+    }
+  }
+
+  function updateReviewCounters() {
+    var n = $('reviewNickname');
+    var c = $('reviewComment');
+    var nc = $('nickCount');
+    var cc = $('commentCount');
+    if (n && nc) nc.textContent = n.value.length + '/20';
+    if (c && cc) cc.textContent = c.value.length + '/300';
+  }
+
+  function showReviewMsg(msg, kind) {
+    var el = $('reviewMsg');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'review-msg' + (kind ? ' is-' + kind : '');
+  }
+
+  function setReviewSubmit(disabled, text) {
+    var btn = $('reviewSubmit');
+    if (!btn) return;
+    btn.disabled = !!disabled;
+    btn.textContent = text || '리뷰 등록';
+  }
+
+  function resetReviewForm() {
+    reviewForm.star = 0;
+    var n = $('reviewNickname');
+    var c = $('reviewComment');
+    if (n) n.value = '';
+    if (c) c.value = '';
+    paintStarPicker();
+    updateReviewCounters();
+    showReviewMsg('', '');
+    setReviewSubmit(false, '리뷰 등록');
+  }
+
+  function submitReview(race) {
+    if (!race || reviewForm.submitting) return;
+    var nickEl = $('reviewNickname');
+    var comEl = $('reviewComment');
+    var nickname = nickEl ? nickEl.value.trim() : '';
+    var comment = comEl ? comEl.value.trim() : '';
+    var rating = reviewForm.star;
+
+    if (!rating || rating < 1 || rating > 5) {
+      showReviewMsg('별점을 1~5점 중에서 선택해 주세요.', 'error');
+      return;
+    }
+    if (nickname.length < 1 || nickname.length > 20) {
+      showReviewMsg('닉네임은 1~20자로 입력해 주세요.', 'error');
+      if (nickEl) nickEl.focus();
+      return;
+    }
+    if (comment.length < 2 || comment.length > 300) {
+      showReviewMsg('한줄평은 2~300자로 입력해 주세요.', 'error');
+      if (comEl) comEl.focus();
+      return;
+    }
+
+    reviewForm.submitting = true;
+    showReviewMsg('', '');
+    setReviewSubmit(true, '등록 중…');
+
+    fetch(reviewEndpoint(''), {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
+      body: JSON.stringify({ race_id: race.id, nickname: nickname, rating: rating, comment: comment })
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var body = null;
+        if (text) { try { body = JSON.parse(text); } catch (e) { body = null; } }
+        if (!res.ok) {
+          var err = new Error('review_http_' + res.status);
+          err.status = res.status;
+          err.body = body;
+          throw err;
+        }
+        return body;
+      });
+    }).then(function (body) {
+      var row = (Array.isArray(body) ? body[0] : body) || null;
+      if (!row || row.id == null) {
+        row = {
+          id: 'local-' + Date.now(),
+          race_id: race.id,
+          nickname: nickname,
+          rating: rating,
+          comment: comment,
+          created_at: new Date().toISOString()
+        };
+      }
+      indexReview(row);
+      reviewForm.submitting = false;
+      resetReviewForm();
+      refreshSheetReviews();
+      render();
+      toast('리뷰를 등록했어요. 감사합니다!');
+    }).catch(function (err) {
+      reviewForm.submitting = false;
+      setReviewSubmit(false, '리뷰 등록');
+      var status = err && err.status;
+      var msg;
+      if (!status) msg = '네트워크가 불안정해 등록하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      else if (status === 400) msg = '입력값을 확인해 주세요. (닉네임 1~20자, 한줄평 2~300자, 별점 1~5점)';
+      else if (status === 401 || status === 403) msg = '지금은 리뷰 등록을 받을 수 없어요. 잠시 후 다시 시도해 주세요.';
+      else if (status === 429) msg = '등록이 잠시 제한됐어요. 조금 뒤에 다시 시도해 주세요.';
+      else msg = '리뷰를 등록하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      showReviewMsg(msg, 'error');
+    });
+  }
+
   /* ── 상세 시트 ────────────────────────────────────────── */
   function findRace(id) {
     for (var i = 0; i < RACES.length; i++) {
@@ -831,6 +1160,7 @@
       + '<section class="sheet-section"><h3>접수 일정</h3><div class="reg-list">' + (rows || '<div class="reg-item"><div class="reg-item-top"><strong>접수 정보 없음</strong></div></div>') + deadlineRows + '</div></section>'
       + fees
       + notes
+      + reviewSectionHTML(race)
       + '<div class="sheet-actions">'
       +   official
       +   (race.date ? '<div class="sheet-actions-row">'
@@ -848,15 +1178,19 @@
 
   var sheetRaceId = null;
 
-  function openSheet(id) {
+  function openSheet(id, opts) {
     var race = findRace(id);
     if (!race) return;
     sheetRaceId = id;
     lastFocused = document.activeElement;
+    reviewForm.star = 0;
+    reviewForm.submitting = false;
 
     var now = new Date();
     $('sheetInner').innerHTML = sheetHTML(race, now);
     $('sheetInner').scrollTop = 0;
+    paintStarPicker();
+    updateReviewCounters();
 
     var sheet = $('sheet');
     var backdrop = $('backdrop');
@@ -868,6 +1202,14 @@
     backdrop.classList.add('is-show');
     document.body.style.overflow = 'hidden';
     $('sheetClose').focus();
+
+    if (opts && opts.focusReview) {
+      var sec = $('reviewSection');
+      var inner = $('sheetInner');
+      if (sec && inner) {
+        inner.scrollTop += (sec.getBoundingClientRect().top - inner.getBoundingClientRect().top) - 12;
+      }
+    }
 
     try {
       if (history.replaceState) history.replaceState(null, '', '#race-' + id);
@@ -1016,7 +1358,8 @@
     function openFromEvent(e) {
       var target = e.target.closest ? e.target.closest('[data-id]') : null;
       if (!target) return;
-      openSheet(target.getAttribute('data-id'));
+      var jump = e.target.closest ? e.target.closest('[data-review-jump]') : null;
+      openSheet(target.getAttribute('data-id'), { focusReview: !!jump });
     }
 
     $('listView').addEventListener('click', openFromEvent);
@@ -1043,11 +1386,25 @@
     });
 
     $('sheetInner').addEventListener('click', function (e) {
+      var starBtn = e.target.closest ? e.target.closest('[data-star]') : null;
+      if (starBtn) {
+        reviewForm.star = parseInt(starBtn.getAttribute('data-star'), 10) || 0;
+        paintStarPicker();
+        showReviewMsg('', '');
+        return;
+      }
+
       var btn = e.target.closest ? e.target.closest('[data-act]') : null;
       if (!btn) return;
+      var act = btn.getAttribute('data-act');
+
+      if (act === 'reviews-retry') {
+        loadReviews();
+        return;
+      }
+
       var race = findRace(sheetRaceId);
       if (!race) return;
-      var act = btn.getAttribute('data-act');
 
       if (act === 'ics-race') {
         downloadIcs('marathon-' + race.id + '.ics', buildIcs(race, null));
@@ -1064,6 +1421,20 @@
       } else if (act === 'share') {
         shareRace(race);
       }
+    });
+
+    $('sheetInner').addEventListener('submit', function (e) {
+      if (!e.target || e.target.id !== 'reviewForm') return;
+      e.preventDefault();
+      submitReview(findRace(sheetRaceId));
+    });
+
+    $('sheetInner').addEventListener('input', function (e) {
+      if (!e.target) return;
+      if (e.target.id !== 'reviewNickname' && e.target.id !== 'reviewComment') return;
+      updateReviewCounters();
+      var msg = $('reviewMsg');
+      if (msg && msg.textContent) showReviewMsg('', '');
     });
 
     $('adToggle').addEventListener('click', function () {
@@ -1101,6 +1472,7 @@
     bindEvents();
     render();
     renderHero(new Date());
+    loadReviews();
 
     // 히어로는 접수 일정이 바뀌는 자정/오전 10시를 넘겨도 최신 상태 유지
     window.setInterval(function () {

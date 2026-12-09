@@ -128,6 +128,39 @@ git push -u origin main
   구글 캘린더 추가(대회일/접수일), `.ics` 저장(접수일은 30분 전 알람 포함), 공유/링크 복사
 - 다크/라이트 테마, PWA(홈 화면 추가 + 오프라인 캐시), 공유 딥링크(`#race-daegu-2027`)
 
+## 러너 리뷰·별점 (Supabase)
+
+- 대회 카드에 `★ 평균 (리뷰 수)` 또는 `☆ 리뷰 남기기` 칩이 표시되고, 상세 시트 `러너 리뷰` 영역에서 별점(1~5)·닉네임(1~20자)·한줄평(2~300자)을 등록합니다.
+- 저장소는 Supabase REST(`/rest/v1/race_reviews`)이며 SDK 없이 `fetch`로만 호출합니다. 설정은 `app.js` 상단 `SUPABASE` 객체(URL·publishable key·테이블명)에서 바꿉니다.
+- 닉네임·한줄평은 모두 HTML 이스케이프해서 렌더링합니다(XSS 방지). 등록 중에는 버튼이 잠기고, 값 검증은 브라우저와 DB 제약에서 함께 합니다.
+
+### 테이블 (SQL Editor에서 한 번)
+
+```sql
+create table if not exists public.race_reviews (
+  id bigint generated always as identity primary key,
+  race_id text not null,
+  nickname text not null check (char_length(nickname) between 1 and 20),
+  rating smallint not null check (rating between 1 and 5),
+  comment text not null check (char_length(comment) between 2 and 300),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_race_reviews_race_id on public.race_reviews (race_id, created_at desc);
+
+alter table public.race_reviews enable row level security;
+
+create policy "read_reviews" on public.race_reviews for select using (true);
+create policy "insert_reviews" on public.race_reviews for insert with check (true);
+
+-- ★ 필수: anon 역할 권한 (없으면 REST가 401 permission denied)
+grant select, insert on public.race_reviews to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+```
+
+- 수정·삭제 정책은 만들지 않아 누구도 기존 리뷰를 바꾸거나 지울 수 없습니다.
+- 운영 데이터에 테스트 리뷰를 남기지 마세요. 화면 확인은 실패 상태(빈 목록·오류 안내)로도 가능합니다.
+
 ## 주의
 
 - 일정·참가비는 2026-12-10 확인 기준이며 주최 측 사정으로 바뀔 수 있습니다. 화면 하단에도 공식 확인 안내를 넣어 두었습니다.
