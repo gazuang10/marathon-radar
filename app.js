@@ -1050,7 +1050,7 @@
     applyTheme(savedTheme || (prefersLight ? 'light' : 'dark'));
 
     var savedAds = store(STORE_ADS);
-    setAds(savedAds === null ? true : savedAds === '1', false);
+    setAds(savedAds === null ? false : savedAds === '1', false);
 
     bindEvents();
     render();

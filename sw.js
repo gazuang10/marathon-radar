@@ -1,8 +1,9 @@
 /* 마라톤 레이더 — 오프라인 캐시 (PWA) */
-const CACHE = 'marathon-radar-v2';
+const CACHE = 'marathon-radar-v3';
 const ASSETS = [
   './',
   './index.html',
+  './privacy.html',
   './styles.css',
   './app.js',
   './data/races.js',
@@ -41,8 +42,12 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
+          // 홈(index) 문서만 오프라인 대체용으로 캐시에 넣습니다.
+          const isHome = url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+          if (isHome) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
+          }
           return res;
         })
         .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 | 마라톤 레이더</title>
+<meta name="description" content="마라톤 레이더(2027 국내·해외 마라톤 일정·접수 D-day)의 개인정보처리방침입니다. 수집하는 정보, 쿠키와 제3자 광고, 이용자의 선택권을 안내합니다.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="마라톤 레이더">
+<link rel="canonical" href="https://gazuang10.github.io/marathon-radar/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마라톤 레이더">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="개인정보처리방침 | 마라톤 레이더">
+<meta property="og:description" content="마라톤 레이더의 개인정보처리방침 — 수집하는 정보, 쿠키와 제3자 광고, 이용자의 선택권.">
+<meta property="og:url" content="https://gazuang10.github.io/marathon-radar/privacy.html">
+<meta property="og:image" content="https://gazuang10.github.io/marathon-radar/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="개인정보처리방침 | 마라톤 레이더">
+<meta name="twitter:description" content="마라톤 레이더의 개인정보처리방침입니다.">
+<meta name="theme-color" content="#0a0c10">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root {
+    --bg: #080a0e;
+    --surface: #12161d;
+    --surface-2: #191e27;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --text: #eef2f5;
+    --muted: #8b95a5;
+    --accent: #c9ff3d;
+    --accent-text: #c9ff3d;
+    --radius: 16px;
+    --maxw: 720px;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f3f4ef;
+      --surface: #ffffff;
+      --surface-2: #f1f3ec;
+      --line: rgba(14, 20, 24, 0.09);
+      --line-strong: rgba(14, 20, 24, 0.16);
+      --text: #11161c;
+      --muted: #5b6573;
+      --accent: #b6ef00;
+      --accent-text: #4a7d00;
+      color-scheme: light;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 420px at 50% -160px, rgba(201, 255, 61, 0.10), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    font-size: 15px;
+    line-height: 1.62;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 18px calc(56px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; }
+  header.top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 0 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  header.top img { width: 28px; height: 28px; border-radius: 8px; }
+  header.top .name { font-weight: 800; letter-spacing: -0.02em; }
+  header.top .name em {
+    display: block;
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+  header.top .back {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  header.top .back:hover { text-decoration: underline; }
+  h1 {
+    font-size: 24px;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    margin: 26px 0 8px;
+  }
+  .lead { color: var(--muted); font-size: 14px; margin: 0 0 6px; }
+  .effective {
+    display: inline-block;
+    margin: 10px 0 0;
+    padding: 6px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    margin-top: 16px;
+  }
+  section.card h2 {
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  section.card h2 .num {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: rgba(201, 255, 61, 0.14);
+    color: var(--accent-text);
+    font-size: 12px;
+    font-weight: 800;
+    flex: 0 0 auto;
+  }
+  @media (prefers-color-scheme: light) {
+    section.card h2 .num { background: rgba(122, 170, 0, 0.16); }
+  }
+  section.card p { margin: 0 0 10px; }
+  section.card p:last-child, section.card ul:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 10px; padding-left: 18px; }
+  li { margin: 0 0 6px; }
+  li::marker { color: var(--muted); }
+  a { color: var(--accent-text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    word-break: break-all;
+  }
+  .note {
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .note b { color: var(--text); }
+  footer.bottom {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  footer.bottom a { color: var(--muted); text-decoration: underline; }
+  @media (max-width: 420px) {
+    body { font-size: 14.5px; padding: 0 14px calc(48px + env(safe-area-inset-bottom)); }
+    h1 { font-size: 21px; }
+    section.card { padding: 17px 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img src="./icon.svg" alt="" width="28" height="28">
+    <span class="name">마라톤 레이더<em>PRIVACY POLICY</em></span>
+    <a class="back" href="./">← 일정으로 돌아가기</a>
+  </header>
+
+  <h1>개인정보처리방침</h1>
+  <p class="lead">
+    <b>마라톤 레이더</b>는 2027년 국내·해외 메이저 마라톤의 대회일과 접수 일정을 한 화면에서 보여 주는
+    무료 정보 서비스입니다. 아래에서 이 사이트가 어떤 정보를 다루고, 이용자가 무엇을 선택할 수 있는지 안내합니다.
+  </p>
+  <span class="effective">시행일 2026년 12월 10일</span>
+
+  <section class="card">
+    <h2><span class="num">1</span>서비스 정보</h2>
+    <ul>
+      <li><b>서비스명</b> 마라톤 레이더 (Marathon Radar)</li>
+      <li><b>주소</b> <a href="https://gazuang10.github.io/marathon-radar/">https://gazuang10.github.io/marathon-radar/</a></li>
+      <li><b>성격</b> 회원가입·로그인·결제가 없는 공개 정보 사이트</li>
+      <li><b>운영</b> 마라톤 레이더 운영팀</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>이용자의 개인정보를 직접 수집하지 않습니다</h2>
+    <p>
+      마라톤 레이더는 자체 서버를 두지 않고 정적 파일로 운영됩니다. 따라서 이름·전화번호·이메일·주소 같은
+      <b>개인정보를 입력받거나 저장하지 않으며, 이용자의 정보를 서버로 전송하지 않습니다.</b>
+    </p>
+    <p>
+      대회 검색어, 지역·종목 필터, 정렬 방식은 이용자의 브라우저 안에서만 처리되고 어디에도 기록되지 않습니다.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>브라우저 저장소(localStorage) 사용</h2>
+    <p>
+      사이트는 편의를 위해 이용자의 브라우저 저장소(localStorage)에 다음 설정값만 저장합니다.
+    </p>
+    <ul>
+      <li><code>mr.theme</code> — 화면 테마(라이트/다크) 선택</li>
+      <li><code>mr.ads</code> — 광고 영역 미리보기 표시 여부</li>
+    </ul>
+    <p>
+      이 값들은 이용자의 기기에만 남고 운영자나 제3자에게 전송되지 않습니다. 브라우저의 사이트 데이터 삭제 기능으로
+      언제든 지울 수 있으며, 지우면 기본 설정으로 돌아갑니다.
+    </p>
+    <div class="note">
+      <b>참고</b> 이 사이트를 "홈 화면에 추가"(PWA)해 쓰는 경우, 오프라인에서도 열리도록 브라우저 캐시에
+      페이지 파일이 저장됩니다. 캐시에는 이용자의 정보가 포함되지 않습니다.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>쿠키와 제3자 광고 (Google AdSense)</h2>
+    <p>
+      이 사이트는 운영 비용을 충당하기 위해 <b>Google AdSense</b>를 비롯한 제3자 광고 사업자의 광고를 게재할 수 있습니다.
+    </p>
+    <ul>
+      <li>Google을 포함한 제3자 광고 사업자는 <b>쿠키</b>를 사용해 이용자가 이 사이트나 다른 웹사이트를 이전에 방문한 기록을 바탕으로 <b>맞춤형 광고</b>를 게재할 수 있습니다.</li>
+      <li>Google이 광고 쿠키를 사용하는 방식과 자세한 내용은
+        <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">Google 광고 정책</a>에서 확인할 수 있습니다.</li>
+      <li>제3자 광고 사업자의 쿠키 사용은 각 사업자의 개인정보처리방침을 따릅니다.</li>
+    </ul>
+    <p><b>맞춤형 광고를 원하지 않는 경우</b> 아래에서 직접 끌 수 있습니다.</p>
+    <ul>
+      <li>Google 광고 설정 — <a href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a></li>
+      <li>미국 디지털광고연합(AboutAds) 옵트아웃 — <a href="https://www.aboutads.info" target="_blank" rel="noopener">https://www.aboutads.info</a></li>
+      <li>브라우저 설정에서 쿠키를 차단하거나 삭제하는 방법도 있습니다. 다만 이 경우 일부 기능이 제한될 수 있습니다.</li>
+    </ul>
+    <p>
+      맞춤형 광고를 끄더라도 광고 자체는 표시될 수 있으며, 이때는 이용자의 관심사와 무관한 일반 광고가 게재됩니다.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>외부 링크</h2>
+    <p>
+      대회 일정·접수 정보에는 각 대회의 공식 홈페이지, 접수 사이트, 지도 등 외부 사이트로 가는 링크가 포함됩니다.
+      외부 사이트에서 이루어지는 개인정보 처리(회원가입, 접수 신청, 결제 등)는 해당 사이트의 개인정보처리방침을 따르며,
+      마라톤 레이더는 그 내용에 관여하지 않습니다.
+    </p>
+    <p>
+      일정과 참가비는 주최 측 사정으로 바뀔 수 있습니다. 신청 전 반드시 공식 홈페이지에서 확인해 주세요.
+      본 사이트는 각 대회 주최 기관과 무관합니다.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">6</span>이용자의 권리</h2>
+    <ul>
+      <li>브라우저 설정에서 쿠키와 사이트 데이터를 언제든 확인·삭제할 수 있습니다.</li>
+      <li>맞춤형 광고는 위 4항의 링크에서 직접 비활성화할 수 있습니다.</li>
+      <li>운영자가 보관하는 개인정보가 없으므로, 별도의 열람·정정·삭제 요청 대상 정보는 없습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">7</span>문의</h2>
+    <p>
+      이 방침이나 사이트 운영에 대한 문의·오류 신고는 GitHub 저장소 이슈로 남겨 주세요.
+    </p>
+    <ul>
+      <li><a href="https://github.com/gazuang10/marathon-radar/issues" target="_blank" rel="noopener">https://github.com/gazuang10/marathon-radar/issues</a></li>
+    </ul>
+    <p class="lead" style="font-size:13px">
+      이슈에는 공개 게시판 특성상 이름·전화번호·이메일 등 개인정보를 적지 마세요.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">8</span>방침의 변경</h2>
+    <p>
+      광고 사업자 변경, 관련 법령이나 서비스 내용의 변경에 따라 이 방침을 개정할 수 있습니다.
+      개정 시 이 페이지에 변경 내용과 시행일을 게시하며, 중요한 변경은 시행 전에 미리 안내합니다.
+    </p>
+    <p><b>시행일</b> 2026년 12월 10일</p>
+  </section>
+
+  <footer class="bottom">
+    <span>© 2027 마라톤 레이더</span>
+    <a href="./">일정 보기</a>
+    <a href="./privacy.html">개인정보처리방침</a>
+  </footer>
+
+</div>
+</body>
+</html>
