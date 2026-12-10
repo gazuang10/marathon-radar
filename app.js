@@ -348,7 +348,7 @@
   function regLine(race, now) {
     if (race._status === 'tba') {
       return {
-        text: '2027 일정 미발표 · ' + (race.expectedDate || '시기 미정') + ' 예정 · 접수 ' + (race.expectedReg || '미정'),
+        text: '2027 일정 미발표 · ' + (race.expectedDate || '시기 미정') + ' 예정 · ' + (race.expectedReg || '접수 시기 미정'),
         urgent: false
       };
     }
@@ -1125,6 +1125,14 @@
       ? '<a class="btn btn--primary btn--wide" href="' + esc(race.officialUrl) + '" target="_blank" rel="noopener noreferrer">공식 홈페이지에서 확인하기 ↗</a>'
       : '<span class="btn btn--ghost btn--wide" aria-disabled="true">공식 홈페이지 미확인 · 일정 발표 대기</span>';
 
+    var venue = race.venue || '';
+    var locSub = '';
+    if (race.city && venue.indexOf(race.city) === -1) {
+      locSub = '<small>' + esc(race.city) + (race.region === 'world' ? ', ' + esc(race.country) : '') + '</small>';
+    } else if (race.region === 'world' && race.country) {
+      locSub = '<small>' + esc(race.country) + '</small>';
+    }
+
     return '<div class="sheet-flag" aria-hidden="true">' + esc(race.flag) + '</div>'
       + '<h2 class="sheet-title" id="sheetTitle">' + esc(race.name) + '</h2>'
       + '<p class="sheet-en">' + esc(race.en) + '</p>'
@@ -1138,7 +1146,7 @@
       +   '<div class="meta-cell"><dt>대회일</dt><dd>' + dateValue + '</dd></div>'
       +   '<div class="meta-cell"><dt>D-DAY</dt><dd>' + esc(dday) + '</dd></div>'
       +   '<div class="meta-cell is-wide"><dt>장소</dt><dd>' + esc(race.venue || race.city)
-      +     '<small>' + esc(race.city) + (race.region === 'world' ? ', ' + esc(race.country) : '') + '</small></dd></div>'
+      +     locSub + '</dd></div>'
       +   '<div class="meta-cell"><dt>종목</dt><dd>' + esc(courseList(race).join(' · ')) + '</dd></div>'
       +   '<div class="meta-cell"><dt>구분</dt><dd>' + esc(race.label) + '</dd></div>'
       +   '<div class="meta-cell is-wide"><dt>코스 자전거도로</dt><dd><span class="bike-badge ' + bikeMeta(race).cls + '">' + esc(bikeMeta(race).label) + '</span>'

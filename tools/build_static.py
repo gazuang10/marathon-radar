@@ -157,7 +157,7 @@ def next_reg_event(race):
 def reg_line(race):
     status = compute_status(race)
     if status == 'tba':
-        return {'text': '2027 일정 미발표 · ' + (race.get('expectedDate') or '시기 미정') + ' 예정 · 접수 ' + (race.get('expectedReg') or '미정'), 'urgent': False}
+        return {'text': '2027 일정 미발표 · ' + (race.get('expectedDate') or '시기 미정') + ' 예정 · ' + (race.get('expectedReg') or '접수 시기 미정'), 'urgent': False}
     regs = get_regs(race)
     if not regs:
         if not race.get('regHint'):
