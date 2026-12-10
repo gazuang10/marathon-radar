@@ -500,7 +500,7 @@
               +   '<div class="tl-body-top"><strong>' + esc(race.shortName || race.name) + '</strong>'
               +     bikeChipHTML(race)
               +     '<span class="status-pill ' + meta.cls + '">' + esc(meta.label) + '</span></div>'
-              +   '<p class="tl-tba-note">' + esc(race.expectedDate || '시기 미정') + ' 예정 · 접수 ' + esc(race.expectedReg || '미정') + '</p>'
+              +   '<p class="tl-tba-note">' + esc(race.expectedDate || '시기 미정') + ' 예정 · ' + esc(race.expectedReg || '접수 시기 미정') + '</p>'
               + '</button>'
               + '</div>';
           }).join('') + '</div>'
