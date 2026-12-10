@@ -96,6 +96,61 @@ def fmt_date(d):
     return '%s.%s.%s (%s)' % (d.year, str(d.month).zfill(2), str(d.day).zfill(2), WEEKDAYS[(d.weekday() + 1) % 7])
 
 
+def fmt_race_date(race):
+    d = parse_local(race.get('date'))
+    if not d:
+        return ''
+    end = parse_local(race.get('endDate')) if race.get('endDate') else None
+    if end and (end.date() - d.date()).days > 0:
+        return fmt_date(d) + '~' + fmt_mdw(end)
+    return fmt_date(d)
+
+
+def course_states(race):
+    closed = race.get('closedCourses') or []
+    out = []
+    for course in (race.get('courses') or []):
+        if course in closed:
+            out.append((course, 'closed')); continue
+        covering = [r for r in get_regs(race)
+                    if course in [p for p in re.split(r'\s*·\s*|\s*,\s*', str(r.get('course') or '')) if p]]
+        if not covering:
+            out.append((course, compute_status(race))); continue
+        status = 'closed'
+        for r in covering:
+            s = parse_local(r['start']); e = parse_local(r['end']) if r.get('end') else None
+            if s and s <= NOW and (not e or e >= NOW):
+                status = 'open'
+            elif s and s > NOW and status != 'open':
+                status = 'soon' if day_diff(s) <= 14 else 'upcoming'
+        out.append((course, status))
+    return out
+
+
+def course_chips_html(race):
+    states = course_states(race)
+    mixed = bool(states) and any(s != states[0][1] for _, s in states)
+    chips = []
+    for course, status in states:
+        label = COURSE_LABEL.get(course, course)
+        suffix = ' · 마감' if mixed and status == 'closed' else ' · 접수중' if mixed and status == 'open' else ''
+        cls = 'course-chip' + ((' is-' + status) if mixed else '')
+        chips.append('<span class="' + cls + '">' + esc(label + suffix) + '</span>')
+    return ''.join(chips)
+
+
+def course_table_text(race):
+    states = course_states(race)
+    mixed = bool(states) and any(s != states[0][1] for _, s in states)
+    parts = []
+    for course, status in states:
+        label = COURSE_LABEL.get(course, course)
+        if mixed and status == 'closed':
+            label += '(마감)'
+        parts.append(label)
+    return '·'.join(parts)
+
+
 def fmt_mdw(d):
     return '%d.%s(%s)' % (d.month, str(d.day).zfill(2), WEEKDAYS[(d.weekday() + 1) % 7])
 
@@ -174,6 +229,8 @@ def reg_line(race):
         text += (fmt_mdw(ev['end']) + ' ' + fmt_time(ev['end']) + ' 마감') if ev['end'] else '마감일 미정'
         if d_end is not None:
             text += ' (D-%d)' % d_end
+        if race.get('closedCourses'):
+            text += ' · ' + course_label(' · '.join(race['closedCourses'])) + ' 마감'
         return {'text': text, 'urgent': d_end is not None and d_end <= 3}
     d_start = day_diff(ev['start'])
     return {
@@ -208,7 +265,7 @@ def card_html(race):
             dday_class += ' is-hot'
 
     if race.get('date'):
-        date_cell = '<span><span class="ico">📅</span>' + esc(fmt_date(parse_local(race['date']))) + ((' ' + esc(race['startTime'])) if race.get('startTime') else '') + '</span>'
+        date_cell = '<span><span class="ico">📅</span>' + esc(fmt_race_date(race)) + ((' ' + esc(race['startTime'])) if race.get('startTime') else '') + '</span>'
     else:
         date_cell = '<span><span class="ico">📅</span>' + esc('2027 · ' + race['expectedDate'] if race.get('expectedDate') else '2027 일정 미발표') + '</span>'
 
@@ -225,7 +282,7 @@ def card_html(race):
         official = ('<a class="card-official" href="' + esc(race['officialUrl']) + '" target="_blank" rel="noopener">공식 홈페이지 · '
                     + esc(race.get('officialLabel') or race['officialUrl']) + ' ↗</a>')
 
-    courses = ''.join('<span class="course-chip">' + esc(COURSE_LABEL.get(c, c)) + '</span>' for c in (race.get('courses') or []))
+    courses = course_chips_html(race)
 
     out = []
     out.append('<article class="race-card ' + meta['card'] + '" data-id="' + esc(race['id']) + '">')
@@ -260,7 +317,7 @@ def table_rows(races):
     for race in sorted(races, key=key):
         status = compute_status(race)
         meta = STATUS_META[status]
-        date_text = fmt_date(parse_local(race['date'])) if race.get('date') else '미발표'
+        date_text = fmt_race_date(race) if race.get('date') else '미발표'
         reg = reg_line(race)
         reg_text = reg['text'] if reg else '-'
         rows.append(
@@ -268,7 +325,7 @@ def table_rows(races):
             '<td><b>' + esc(race.get('shortName') or race.get('name')) + '</b><br><span class="tbl-sub">'
             + esc(race.get('city')) + ' · ' + esc(race.get('tier')) + '</span></td>'
             '<td>' + esc(date_text) + '</td>'
-            '<td>' + esc(course_label(' · '.join(race.get('courses') or []))) + '</td>'
+            '<td>' + esc(course_table_text(race)) + '</td>'
             '<td><span class="tbl-bike">' + esc(BIKE_META.get(race.get('bikePath'), BIKE_META['unknown'])['label']) + '</span></td>'
             '<td>' + esc(reg_text) + '</td>'
             '<td><span class="status-pill ' + meta['cls'] + '">' + esc(meta['label']) + '</span></td>'

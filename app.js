@@ -77,6 +77,15 @@
     return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' (' + WEEKDAYS[d.getDay()] + ')';
   }
   function fmtMDW(d) { return (d.getMonth() + 1) + '.' + pad(d.getDate()) + '(' + WEEKDAYS[d.getDay()] + ')'; }
+
+  // 이틀 이상 열리는 대회(endDate)는 날짜 범위로 표시. 예: 2027.04.24 (토)~04.25 (일)
+  function fmtRaceDate(race) {
+    var d = parseLocal(race.date);
+    if (!d) return '';
+    var end = race.endDate ? parseLocal(race.endDate) : null;
+    if (end && dayDiff(end, d) > 0) return fmtDate(d) + '~' + fmtMDW(end);
+    return fmtDate(d);
+  }
   function fmtTime(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   function fmtHM(d) {
     var h = d.getHours(), m = d.getMinutes();
@@ -144,6 +153,41 @@
     if (isOpen) return 'open';
     if (nextStart) return dayDiff(nextStart, now) <= SOON_DAYS ? 'soon' : 'upcoming';
     return 'closed';
+  }
+
+  // 종목별 접수 상태. 대회 전체 상태와 다를 수 있는 경우(예: 합천 풀·하프만 마감)를 분리해서 보여주기 위함.
+  function courseStates(race, now) {
+    var closed = race.closedCourses || [];
+    return (race.courses || []).map(function (course) {
+      if (closed.indexOf(course) !== -1) return { course: course, status: 'closed' };
+      var covering = getRegs(race).filter(function (r) {
+        return String(r.course || '').split(/\s*·\s*|\s*,\s*/).indexOf(course) !== -1;
+      });
+      if (!covering.length) return { course: course, status: race._status || computeStatus(race, now) };
+      var status = 'closed';
+      covering.forEach(function (r) {
+        var s = parseLocal(r.start);
+        var e = r.end ? parseLocal(r.end) : null;
+        if (s && s <= now && (!e || e >= now)) status = 'open';
+        else if (s && s > now && status !== 'open') {
+          status = dayDiff(s, now) <= SOON_DAYS ? 'soon' : 'upcoming';
+        }
+      });
+      return { course: course, status: status };
+    });
+  }
+
+  function courseChipsHTML(race, now) {
+    var states = courseStates(race, now);
+    // 상태가 섞인 대회에서만 종목 뒤에 상태를 붙여, 전부 같은 대회 카드가 시끄러워지지 않게 한다.
+    var mixed = states.some(function (s) { return s.status !== states[0].status; });
+    return states.map(function (s) {
+      var label = COURSE_LABEL[s.course] || s.course;
+      var suffix = mixed && s.status === 'closed' ? ' · 마감'
+        : mixed && s.status === 'open' ? ' · 접수중' : '';
+      return '<span class="course-chip' + (mixed ? ' is-' + s.status : '') + '" title="' + esc(label + ' ' + (STATUS_META[s.status] ? STATUS_META[s.status].label : s.status)) + '">'
+        + esc(label + suffix) + '</span>';
+    }).join('');
   }
 
   function nextRegEvent(race, now) {
@@ -368,10 +412,12 @@
     }
     if (ev.kind === 'open') {
       var dEnd = ev.end ? dayDiff(ev.end, now) : null;
+      var closedNote = (race.closedCourses || []).length
+        ? ' · ' + courseLabel(race.closedCourses.join(' · ')) + ' 마감' : '';
       return {
         text: courseLabel(ev.reg.course) + ' ' + ev.reg.label + ' 진행 중 · '
           + (ev.end ? fmtMDW(ev.end) + ' ' + fmtTime(ev.end) + ' 마감' : '마감일 미정')
-          + (dEnd !== null ? ' (D-' + dEnd + ')' : ''),
+          + (dEnd !== null ? ' (D-' + dEnd + ')' : '') + closedNote,
         urgent: dEnd !== null && dEnd <= 3
       };
     }
@@ -412,7 +458,7 @@
     }
 
     var dateCell = race.date
-      ? '<span><span class="ico">📅</span>' + esc(fmtDate(parseLocal(race.date)))
+      ? '<span><span class="ico">📅</span>' + esc(fmtRaceDate(race))
         + (race.startTime ? ' ' + esc(race.startTime) : '') + '</span>'
       : '<span><span class="ico">📅</span>' + esc(race.expectedDate ? '2027 · ' + race.expectedDate : '2027 일정 미발표') + '</span>';
 
@@ -435,9 +481,7 @@
       + bikeBadgeHTML(race, race.bikePath === 'included')
       + '<div class="card-review">' + ratingChipHTML(race) + '</div>'
       + '<div class="card-foot">'
-      +   '<div class="course-chips">' + courseList(race).map(function (c) {
-            return '<span class="course-chip">' + esc(c) + '</span>';
-          }).join('') + '</div>'
+      +   '<div class="course-chips">' + courseChipsHTML(race, now) + '</div>'
       +   '<span class="status-pill ' + meta.cls + '">' + esc(meta.label) + '</span>'
       + '</div>'
       + (line ? '<div class="reg-hint' + (line.urgent ? ' is-urgent' : '') + '"><span class="bell" aria-hidden="true">' + (line.urgent ? '🔥' : '🔔') + '</span><span>' + esc(line.text) + '</span></div>' : '')
@@ -1087,7 +1131,7 @@
     var dday = ddayText(race.date, now);
 
     var dateValue = race.date
-      ? esc(fmtDate(parseLocal(race.date))) + (race.startTime ? ' <small>' + esc(race.startTime) + '</small>' : '')
+      ? esc(fmtRaceDate(race)) + (race.startTime ? ' <small>' + esc(race.startTime) + '</small>' : '')
       : esc(race.expectedDate || '2027 일정 미발표');
 
     var rows = '';
@@ -1097,6 +1141,14 @@
       rows = '<div class="reg-item"><div class="reg-item-top"><strong>' + esc(race.regHint) + '</strong>'
         + '<span class="status-pill ' + meta.cls + '">' + esc(meta.label) + '</span></div>'
         + (race.officialUrl ? '<div class="reg-item-note">자세한 접수 기간은 공식 홈페이지에서 확인하세요.</div>' : '')
+        + '</div>';
+    }
+
+    if ((race.closedCourses || []).length) {
+      rows += '<div class="reg-item"><div class="reg-item-top"><strong>'
+        + esc(courseLabel(race.closedCourses.join(' · '))) + ' · 접수</strong>'
+        + '<span class="status-pill st-closed">마감</span></div>'
+        + (race.closedCourseNote ? '<div class="reg-item-note">' + esc(race.closedCourseNote) + '</div>' : '')
         + '</div>';
     }
 
@@ -1147,7 +1199,7 @@
       +   '<div class="meta-cell"><dt>D-DAY</dt><dd>' + esc(dday) + '</dd></div>'
       +   '<div class="meta-cell is-wide"><dt>장소</dt><dd>' + esc(race.venue || race.city)
       +     locSub + '</dd></div>'
-      +   '<div class="meta-cell"><dt>종목</dt><dd>' + esc(courseList(race).join(' · ')) + '</dd></div>'
+      +   '<div class="meta-cell"><dt>종목</dt><dd><span class="course-chips">' + courseChipsHTML(race, now) + '</span></dd></div>'
       +   '<div class="meta-cell"><dt>구분</dt><dd>' + esc(race.label) + '</dd></div>'
       +   '<div class="meta-cell is-wide"><dt>코스 자전거도로</dt><dd><span class="bike-badge ' + bikeMeta(race).cls + '">' + esc(bikeMeta(race).label) + '</span>'
       +     (race.bikePathNote ? '<small>' + esc(race.bikePathNote) + '</small>' : '') + '</dd></div>'

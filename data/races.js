@@ -5,6 +5,8 @@
  *   "included" = 자전거도로 구간 포함(공식 코스 안내·코스맵·후기로 확인) / "road" = 일반 도로 코스 / "unknown" = 확인 불가·미발표
  * 접수 상태는 app.js 가 오늘 날짜로 자동 계산합니다.
  * statusFixed 가 있으면 그 값을 그대로 사용합니다(해외 메이저 등 접수 기간이 공개되지 않은 경우).
+ * closedCourses: 다른 종목은 접수 중인데 이 종목만 이미 마감된 경우. 카드 종목 칩과 접수 안내에 '마감'으로 분리 표시합니다.
+ * endDate: 이틀 이상 열리는 대회(런던 등)의 마지막 날. 카드·표에 날짜 범위로 표시합니다.
  */
 window.MARATHON_DATA = {
   updatedAt: "2026-12-10",
@@ -121,6 +123,7 @@ window.MARATHON_DATA = {
       officialLabel: "seoul-marathon.com",
       summary: "플래티넘라벨 국내 최고 권위 대회. 2027년에는 제97회 동아마라톤을 겸해 열립니다.",
       statusFixed: "closed",
+      regHint: "본접수 마감 · 취소 11.30 종료",
       regs: [],
       deadlines: [
         { label: "참가 취소(환불) 접수 마감", at: "2026-11-30T14:00" }
@@ -193,6 +196,8 @@ window.MARATHON_DATA = {
       officialUrl: "http://www.hcmrt.or.kr",
       officialLabel: "hcmrt.or.kr",
       summary: "벚꽃 시즌에 열리는 경남 대표 대회. 풀·하프·10km·5km 전 종목, 모집 1만명 선착순.",
+      closedCourses: ["풀", "하프"],
+      closedCourseNote: "풀·하프는 2026.12.01(화) 09:03 선착순 마감",
       regs: [
         {
           course: "10K · 5K",
