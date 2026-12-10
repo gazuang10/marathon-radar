@@ -238,8 +238,72 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027 마라톤 일정은 언제 확정되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국내 대회는 보통 대회 6개월~1년 전에 대회일이 공지되고, 접수는 3~6개월 전에 열립니다. 경주국제마라톤·춘천마라톤·JTBC 서울마라톤·서울하프마라톤은 아직 2027 일정이 발표되지 않아 카드에 '일정 미발표'로 표시하고, 공식 발표가 나오면 바로 반영합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "접수 상태는 어떤 기준으로 표시되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "오늘 날짜를 기준으로 접수 시작일과 마감일을 비교해 접수중 / 접수임박(14일 내) / 접수예정 / 마감 / 일정 미발표로 자동 계산합니다. 주최 측이 기간을 바꾸면 공식 공지 확인 후 데이터를 갱신합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이미 마감된 대회에 들어갈 방법이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국내 대회는 취소·미입금분 추가 접수(대구·인천 K 등), 해외 메이저는 자선 엔트리·공식 여행사 패키지·기록 자격·버추얼 참가 같은 경로가 남아 있습니다. 대회별 카드의 접수 안내와 공식 홈페이지를 함께 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "'자전거도로 포함 코스 제외' 필터는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "코스에 강변·하천 자전거도로가 포함된 것으로 확인된 대회를 목록에서 숨기는 필터입니다. 코스가 아직 공개되지 않아 확인할 수 없는 대회는 걸러내지 않고 그대로 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대회 일정을 캘린더에 넣을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "각 대회 상세 화면에서 대회일을 구글 캘린더에 추가하거나 .ics 파일로 내려받을 수 있습니다. 접수 시작일도 알림 30분 전으로 설정된 일정으로 저장할 수 있어, 선착순 대회의 오픈 시각을 놓치지 않는 데 유용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "별점과 리뷰는 누가 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "방문한 러너가 직접 남긴 별점(1~5점)과 한줄평입니다. 대회별 평균 별점과 리뷰 수를 카드에서 보고, 상세 화면에서 새 리뷰를 남길 수 있습니다. 운영자가 대회를 평가해 넣는 점수가 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "참가비와 일정이 바뀌면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "본 사이트는 주최 기관과 무관한 정보 정리 서비스입니다. 접수 일정·참가비·코스는 주최 측 사정으로 바뀔 수 있으니, 신청 전 반드시 대회 공식 홈페이지에서 최종 확인하세요."
+      }
+    }
+  ]
+}
+</script>
 </head>
-<body class="ads-off">
+<body>
 <a class="skip-link" href="#listSection">본문으로 바로가기</a>
 
 <header class="app-header">
@@ -254,10 +318,6 @@
     <button id="themeBtn" class="icon-btn" type="button" aria-label="라이트 모드로 전환" title="라이트/다크 모드">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="themeIconPath" fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
     </button>
-    <button id="adToggle" class="ad-toggle" type="button" aria-pressed="false" title="광고 슬롯 미리보기 켜기/끄기">
-      <span class="ad-toggle-dot" aria-hidden="true"></span>
-      <span class="ad-toggle-label">광고 미리보기 <b>OFF</b></span>
-    </button>
   </div>
 </header>
 
@@ -266,27 +326,21 @@
   <section class="hero" id="hero" aria-live="polite">
     <div class="hero-lanes" aria-hidden="true"></div>
     <div class="hero-top">
-      <span class="hero-kicker" id="heroKicker">NEXT REGISTRATION</span>
-      <span class="hero-dday" id="heroDday">D-1</span>
+      <span class="hero-kicker" id="heroKicker">2027 SEASON</span>
+      <span class="hero-dday" id="heroDday">2027</span>
     </div>
-    <h1 class="hero-title" id="heroTitle">내일 10시! 2027 대구마라톤 풀코스 2차 접수</h1>
-    <p class="hero-sub" id="heroSub">2026.11.23(월) 10:00 ~ 11.24(화) · daegumarathon.daegu.go.kr</p>
-    <button class="hero-cta" id="heroCta" type="button">접수 정보 보기 →</button>
+    <h1 class="hero-title" id="heroTitle">2027 국내·해외 마라톤 일정과 접수 D-day</h1>
+    <p class="hero-sub" id="heroSub">국내 메이저 10개 대회 + 해외 8대 메이저 — 대회일·접수 기간·코스 특성을 한 화면에서 확인하세요.</p>
+    <button class="hero-cta" id="heroCta" type="button" hidden>접수 정보 보기 →</button>
     <div class="hero-stats" id="heroStats"></div>
     <div class="hero-deadlines" id="heroDeadlines" hidden></div>
   </section>
 
-  <!-- 애드센스 상단 배너 삽입 위치 (반응형) -->
-  <div class="ad-slot ad-slot--top" data-ad="top">
-    <div class="ad-card">
-      <div class="ad-card-body">
-        <span class="ad-tag">AD · 러닝화 · 마라톤 준비물</span>
-        <strong>풀코스 도전, 발부터 맞추세요</strong>
-        <p>실제 서비스에서는 구글 애드센스 반응형 광고가 이 자리에 표시됩니다.</p>
-      </div>
-      <span class="ad-cta" aria-hidden="true">보기</span>
-    </div>
-  </div>
+  <!-- 애드센스 광고 위치(상단) — 승인 후 아래 주석 자리에 광고 단위를 넣습니다.
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6558413922757166"
+       data-ad-slot="광고단위ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
 
   <!-- ── 필터 ───────────────────────────────────────── -->
   <div class="filter-wrap" id="filterWrap">
@@ -332,7 +386,7 @@
     <div class="list-head">
       <div class="list-head-text">
         <h2 id="listTitle">2027 마라톤 일정</h2>
-        <span class="result-count" id="resultCount">불러오는 중…</span>
+        <span class="result-count" id="resultCount">18개 대회 · 국내 10개 · 해외 8대 메이저</span>
       </div>
       <div class="view-toggle" role="group" aria-label="보기 방식">
         <button class="view-btn is-active" type="button" data-view="list" aria-pressed="true">리스트</button>
@@ -340,7 +394,312 @@
       </div>
     </div>
 
-    <div id="listView" class="cards"></div>
+    <div id="listView" class="cards">
+      <article class="race-card is-open" data-id="goguryeo-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇰🇷</div>
+          <div class="race-title"><h3>2027 고구려마라톤 with XEXYMIX</h3>
+            <p><span class="tier-tag">국내 주요</span><span>서울</span></p>
+          </div>
+          <span class="dday is-open">D-73</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.02.21 (일) 09:00</span><span><span class="ico">📍</span>성북구 우이천 다목적광장</span></div>
+        <div class="bike-row"><span class="bike-badge bp-included">🚲 자전거도로 포함</span><span class="bike-note">우이천·중랑천 자전거도로 구간</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span><span class="course-chip">32K</span><span class="course-chip">하프</span><span class="course-chip">10km</span></div>
+          <span class="status-pill st-open">접수중</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>풀코스·32K·하프·10km 일반 접수 진행 중 · 1.22(금) 17:00 마감 (D-43)</span></div>
+        <a class="card-official" href="https://runable.me/comp/21523" target="_blank" rel="noopener">공식 홈페이지 · runable.me ↗</a>
+      </article>
+      <article class="race-card is-closed" data-id="daegu-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇰🇷</div>
+          <div class="race-title"><h3>대구마라톤</h3>
+            <p><span class="tier-tag">골드라벨</span><span>대구</span></p>
+          </div>
+          <span class="dday">D-80</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.02.28 (일) 08:00</span><span><span class="ico">📍</span>대구 국채보상공원</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">달구벌대로 등 도심 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span><span class="course-chip">10km</span><span class="course-chip">5km</span></div>
+          <span class="status-pill st-closed">마감</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>10km·5km 2차 접수 마감 · 12.01(화) 종료</span></div>
+        <a class="card-official" href="https://daegumarathon.daegu.go.kr" target="_blank" rel="noopener">공식 홈페이지 · daegumarathon.daegu.go.kr ↗</a>
+      </article>
+      <article class="race-card is-closed" data-id="seoul-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇰🇷</div>
+          <div class="race-title"><h3>서울마라톤 겸 제97회 동아마라톤</h3>
+            <p><span class="tier-tag">플래티넘라벨</span><span>서울</span></p>
+          </div>
+          <span class="dday">D-101</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.03.21 (일)</span><span><span class="ico">📍</span>서울 광화문광장 (풀) · 잠실종합운동장 (10km)</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">광화문~잠실 도심 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span><span class="course-chip">10km</span></div>
+          <span class="status-pill st-closed">마감</span>
+        </div>
+        <a class="card-official" href="https://www.seoul-marathon.com" target="_blank" rel="noopener">공식 홈페이지 · seoul-marathon.com ↗</a>
+      </article>
+      <article class="race-card is-open" data-id="chuncheon-spring-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇰🇷</div>
+          <div class="race-title"><h3>제2회 입춘대길 춘천 소양강마라톤</h3>
+            <p><span class="tier-tag">국내 주요</span><span>춘천</span></p>
+          </div>
+          <span class="dday is-open">D-107</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.03.27 (토) 09:00</span><span><span class="ico">📍</span>소양강댐 하류 주차장</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">소양강댐 하류 일대 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">10km</span><span class="course-chip">5km</span></div>
+          <span class="status-pill st-open">접수중</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>10km·5km 접수 진행 중 · 2.12(금) 18:00 마감 (D-64)</span></div>
+        <a class="card-official" href="https://ccpmarathon.kr/spring/" target="_blank" rel="noopener">공식 홈페이지 · ccpmarathon.kr/spring ↗</a>
+      </article>
+      <article class="race-card is-open" data-id="hapcheon-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇰🇷</div>
+          <div class="race-title"><h3>제26회 합천벚꽃마라톤</h3>
+            <p><span class="tier-tag">국내 주요</span><span>합천</span></p>
+          </div>
+          <span class="dday is-open">D-108</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.03.28 (일)</span><span><span class="ico">📍</span>경남 합천</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">황강변 백리벚꽃길 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span><span class="course-chip">하프</span><span class="course-chip">10km</span><span class="course-chip">5km</span></div>
+          <span class="status-pill st-open">접수중</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>10km·5km 접수 진행 중 · 마감일 미정</span></div>
+        <a class="card-official" href="http://www.hcmrt.or.kr" target="_blank" rel="noopener">공식 홈페이지 · hcmrt.or.kr ↗</a>
+      </article>
+      <article class="race-card is-open" data-id="incheon-k-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇰🇷</div>
+          <div class="race-title"><h3>인천 K-마라톤</h3>
+            <p><span class="tier-tag">국내 주요</span><span>인천</span></p>
+          </div>
+          <span class="dday is-open">D-122</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.04.11 (일) 08:00</span><span><span class="ico">📍</span>인천 아시아드주경기장</span></div>
+        <div class="bike-row"><span class="bike-badge bp-unknown">❔ 코스 미확인</span><span class="bike-note">2027 코스 미확정(청라 스카이라인 예정)</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span><span class="course-chip">10km</span><span class="course-chip">5km</span></div>
+          <span class="status-pill st-open">접수중</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>추가 접수 진행 중 · 마감일 미공개</span></div>
+        <a class="card-official" href="https://k-player.or.kr/incheon2027" target="_blank" rel="noopener">공식 홈페이지 · k-player.or.kr/incheon2027 ↗</a>
+      </article>
+      <article class="race-card is-tba" data-id="gyeongju-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇰🇷</div>
+          <div class="race-title"><h3>경주국제마라톤</h3>
+            <p><span class="tier-tag">국내 주요</span><span>경주</span></p>
+          </div>
+          <span class="dday">TBA</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027 · 예년 10월 중순</span><span><span class="ico">📍</span>경북 경주</span></div>
+        <div class="bike-row"><span class="bike-badge bp-unknown">❔ 코스 미확인</span><span class="bike-note">북천·형산강 하천 구간 경유 · 노면 미확인</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span><span class="course-chip">하프</span></div>
+          <span class="status-pill st-tba">일정 미발표</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>2027 일정 미발표 · 예년 10월 중순 예정 · 접수 접수 보통 5월</span></div>
+      </article>
+      <article class="race-card is-tba" data-id="chuncheon-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇰🇷</div>
+          <div class="race-title"><h3>춘천마라톤</h3>
+            <p><span class="tier-tag">국내 주요</span><span>춘천</span></p>
+          </div>
+          <span class="dday">TBA</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027 · 예년 10월 말</span><span><span class="ico">📍</span>강원 춘천</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">의암호 순환 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span><span class="course-chip">하프</span><span class="course-chip">10km</span></div>
+          <span class="status-pill st-tba">일정 미발표</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>2027 일정 미발표 · 예년 10월 말 예정 · 접수 접수 보통 6~7월</span></div>
+        <a class="card-official" href="https://www.chuncheonmarathon.com" target="_blank" rel="noopener">공식 홈페이지 · chuncheonmarathon.com ↗</a>
+      </article>
+      <article class="race-card is-tba" data-id="jtbc-seoul-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇰🇷</div>
+          <div class="race-title"><h3>JTBC 서울마라톤</h3>
+            <p><span class="tier-tag">국내 주요</span><span>서울</span></p>
+          </div>
+          <span class="dday">TBA</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027 · 예년 11월 초</span><span><span class="ico">📍</span>서울</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">광화문~올림픽공원 도심 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span><span class="course-chip">10km</span></div>
+          <span class="status-pill st-tba">일정 미발표</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>2027 일정 미발표 · 예년 11월 초 예정 · 접수 접수 보통 4월 추첨</span></div>
+        <a class="card-official" href="https://marathon.jtbc.com" target="_blank" rel="noopener">공식 홈페이지 · marathon.jtbc.com ↗</a>
+      </article>
+      <article class="race-card is-tba" data-id="seoul-half-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇰🇷</div>
+          <div class="race-title"><h3>서울하프마라톤</h3>
+            <p><span class="tier-tag">국내 주요</span><span>서울</span></p>
+          </div>
+          <span class="dday">TBA</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027 · 예년 4월 말</span><span><span class="ico">📍</span>서울</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">마포대로·마포대교 등 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">하프</span><span class="course-chip">10km</span></div>
+          <span class="status-pill st-tba">일정 미발표</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>2027 일정 미발표 · 예년 4월 말 예정 · 접수 접수 보통 12월 중순</span></div>
+        <a class="card-official" href="https://www.seoulhalfmarathon.com" target="_blank" rel="noopener">공식 홈페이지 · seoulhalfmarathon.com ↗</a>
+      </article>
+      <article class="race-card is-closed" data-id="tokyo-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇯🇵</div>
+          <div class="race-title"><h3>도쿄마라톤</h3>
+            <p><span class="tier-tag">메이저</span><span>도쿄 · 일본</span></p>
+          </div>
+          <span class="dday">D-87</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.03.07 (일)</span><span><span class="ico">📍</span>도쿄</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">신주쿠~긴자 도심 대로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span></div>
+          <span class="status-pill st-closed">마감</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>일반 추첨 마감 · 자선/여행사 엔트리만 가능</span></div>
+        <a class="card-official" href="https://www.marathon.tokyo" target="_blank" rel="noopener">공식 홈페이지 · marathon.tokyo ↗</a>
+      </article>
+      <article class="race-card is-closed" data-id="boston-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇺🇸</div>
+          <div class="race-title"><h3>보스턴마라톤</h3>
+            <p><span class="tier-tag">메이저</span><span>보스턴 · 미국</span></p>
+          </div>
+          <span class="dday">D-130</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.04.19 (월)</span><span><span class="ico">📍</span>보스턴</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">Route 135 등 일반 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span></div>
+          <span class="status-pill st-closed">마감</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>기준기록(BQ) 접수 마감</span></div>
+        <a class="card-official" href="https://www.baa.org" target="_blank" rel="noopener">공식 홈페이지 · baa.org ↗</a>
+      </article>
+      <article class="race-card is-closed" data-id="london-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇬🇧</div>
+          <div class="race-title"><h3>런던마라톤</h3>
+            <p><span class="tier-tag">메이저</span><span>런던 · 영국</span></p>
+          </div>
+          <span class="dday">D-135</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.04.24 (토)</span><span><span class="ico">📍</span>런던</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">그리니치~더몰 도심 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span></div>
+          <span class="status-pill st-closed">마감</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>일반 추첨 마감 · 자선 엔트리 가능</span></div>
+        <a class="card-official" href="https://www.tcslondonmarathon.com" target="_blank" rel="noopener">공식 홈페이지 · tcslondonmarathon.com ↗</a>
+      </article>
+      <article class="race-card is-closed" data-id="capetown-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇿🇦</div>
+          <div class="race-title"><h3>케이프타운마라톤</h3>
+            <p><span class="tier-tag">메이저</span><span>케이프타운 · 남아프리카공화국</span></p>
+          </div>
+          <span class="dday">D-164</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.05.23 (일)</span><span><span class="ico">📍</span>케이프타운</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">시내·교외 아스팔트 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span></div>
+          <span class="status-pill st-closed">마감</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>추첨 마감</span></div>
+        <a class="card-official" href="https://www.capetownmarathon.com" target="_blank" rel="noopener">공식 홈페이지 · capetownmarathon.com ↗</a>
+      </article>
+      <article class="race-card is-closed" data-id="sydney-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇦🇺</div>
+          <div class="race-title"><h3>시드니마라톤</h3>
+            <p><span class="tier-tag">메이저</span><span>시드니 · 호주</span></p>
+          </div>
+          <span class="dday">D-262</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.08.29 (일)</span><span><span class="ico">📍</span>시드니</span></div>
+        <div class="bike-row"><span class="bike-badge bp-included">🚲 자전거도로 포함</span><span class="bike-note">무어파크 자전거도로 약 1km 경유</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span></div>
+          <span class="status-pill st-closed">마감</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>추첨 마감</span></div>
+        <a class="card-official" href="https://www.tcssydneymarathon.com" target="_blank" rel="noopener">공식 홈페이지 · tcssydneymarathon.com ↗</a>
+      </article>
+      <article class="race-card is-closed" data-id="berlin-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇩🇪</div>
+          <div class="race-title"><h3>베를린마라톤</h3>
+            <p><span class="tier-tag">메이저</span><span>베를린 · 독일</span></p>
+          </div>
+          <span class="dday">D-290</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.09.26 (일)</span><span><span class="ico">📍</span>베를린</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">베를린 시내 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span></div>
+          <span class="status-pill st-closed">마감</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>추첨 마감 · 결과 12.03 발송</span></div>
+        <a class="card-official" href="https://www.generali-berlin-marathon.com" target="_blank" rel="noopener">공식 홈페이지 · generali-berlin-marathon.com ↗</a>
+      </article>
+      <article class="race-card is-closed" data-id="chicago-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇺🇸</div>
+          <div class="race-title"><h3>시카고마라톤</h3>
+            <p><span class="tier-tag">메이저</span><span>시카고 · 미국</span></p>
+          </div>
+          <span class="dday">D-304</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.10.10 (일)</span><span><span class="ico">📍</span>시카고</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">29개 동네 시내 도로</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span></div>
+          <span class="status-pill st-closed">마감</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>추첨 마감 · 결과 12.08~09 발송</span></div>
+        <a class="card-official" href="https://www.chicagomarathon.com" target="_blank" rel="noopener">공식 홈페이지 · chicagomarathon.com ↗</a>
+      </article>
+      <article class="race-card is-upcoming" data-id="nyc-2027">
+        <div class="card-top">
+          <div class="race-flag" aria-hidden="true">🇺🇸</div>
+          <div class="race-title"><h3>뉴욕마라톤</h3>
+            <p><span class="tier-tag">메이저</span><span>뉴욕 · 미국</span></p>
+          </div>
+          <span class="dday">D-332</span>
+        </div>
+        <div class="card-meta"><span><span class="ico">📅</span>2027.11.07 (일)</span><span><span class="ico">📍</span>뉴욕</span></div>
+        <div class="bike-row"><span class="bike-badge bp-road">🏙️ 일반 도로 코스</span><span class="bike-note">5개 자치구 도로·다리</span></div>
+        <div class="card-foot">
+          <div class="course-chips"><span class="course-chip">풀코스</span></div>
+          <span class="status-pill st-upcoming">접수예정</span>
+        </div>
+        <div class="reg-hint"><span class="bell" aria-hidden="true">🔔</span><span>풀코스 일반 추첨 접수 · 2.03(수) 00:00 시작 (D-55)</span></div>
+        <a class="card-official" href="https://www.nyrr.org/tcsnycmarathon" target="_blank" rel="noopener">공식 홈페이지 · nyrr.org/tcsnycmarathon ↗</a>
+      </article>
+    </div>
     <div id="timelineView" class="timeline" hidden></div>
 
     <div class="empty-state" id="emptyState" hidden>
@@ -351,19 +710,11 @@
     </div>
   </section>
 
-  <!-- 인피드 광고는 리스트 3번째 카드 뒤로 이동합니다(타임라인 뷰에서는 이 자리로 복귀) -->
-  <div id="feedHome">
-    <div class="ad-slot ad-slot--feed" data-ad="feed">
-      <div class="ad-card">
-        <div class="ad-card-body">
-          <span class="ad-tag">AD · 러닝용품 최저가</span>
-          <strong>기록용 카본화 · 에너지젤 · 러닝양말</strong>
-          <p>제휴 배너가 들어갈 자리입니다.</p>
-        </div>
-        <span class="ad-cta" aria-hidden="true">보기</span>
-      </div>
-    </div>
-  </div>
+  <!-- 애드센스 인피드 광고 위치 — 승인 후 리스트 카드 사이에 광고 단위를 넣습니다.
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6558413922757166"
+       data-ad-slot="광고단위ID" data-ad-format="fluid" data-ad-layout-key="인피드레이아웃키"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
 
   <section class="about">
     <h2>왜 마라톤 레이더?</h2>
@@ -376,6 +727,117 @@
       <li><b>설치형 웹앱(PWA)</b> — 폰 브라우저 메뉴에서 "홈 화면에 추가"를 누르면 앱처럼 열립니다.</li>
     </ul>
   </section>
+  <section class="guide" id="guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">2027 마라톤 접수·코스 가이드 &amp; FAQ</h2>
+    <p class="guide-lead">
+      2027 시즌 국내·해외 마라톤 18개 대회를 정리하면서 러너들이 가장 자주 막히는 지점은 대회일이 아니라
+      <b>접수 방식</b>과 <b>코스 성격</b>입니다. 같은 풀코스라도 선착순으로 30분 만에 끝나는 대회가 있고,
+      반년 전 추첨으로 명단이 정해지는 대회가 있습니다. 아래 가이드는 마라톤 레이더에 수록한 대회 정보를
+      바탕으로, 접수 전에 확인해야 할 순서와 판단 기준을 정리한 것입니다.
+    </p>
+
+    <h3>1. 국내 메이저와 해외 8대 메이저는 무엇이 다른가</h3>
+    <p>
+      국내 대회는 대부분 <b>주최 지자체·신문사·체육회</b>가 열고, 접수는 선착순 또는 짧은 기간의 일반 접수로 끝납니다.
+      서울마라톤(플래티넘라벨, 2027년 제97회 동아마라톤 겸 대회)과 대구마라톤(골드라벨)처럼 세계육상연맹 라벨을 받은 대회는
+      엘리트 초청과 기록 인증이 함께 이뤄지고, 참가 인원이 많아 접수 창이 짧습니다. 반면 합천벚꽃마라톤·춘천 소양강마라톤·고구려마라톤처럼
+      지역 색이 강한 대회는 종목별 정원이 작아 <b>접수 첫날 마감</b>이 흔합니다.
+    </p>
+    <p>
+      해외 8대 메이저는 <b>애보트 월드 마라톤 메이저(Abbott WMM)</b>로 묶여 도쿄·보스턴·런던·케이프타운·시드니·베를린·시카고·뉴욕이
+      한 시리즈를 이룹니다. 이 대회들은 참가 인원의 대부분을 <b>추첨</b>이나 <b>기준 기록</b>으로 정하고, 일반 접수는 1년 전에 열렸다가
+      수개월 전에 모두 닫힙니다. 그래서 2027년 3월 이후 대회는 이미 일반 접수가 끝난 곳이 많고, 남은 길은 자선 엔트리·공식 여행사 패키지·
+      기록 자격·버추얼 참가 같은 우회 경로입니다.
+    </p>
+
+    <h3>2. 선착순 접수와 추첨제 — 2027 시즌 접수 전략</h3>
+    <ul class="guide-list">
+      <li><b>선착순 대회는 '오픈 시각'이 곧 마감 시각입니다.</b> 합천벚꽃마라톤은 풀·하프가 접수 첫날 09:03에 마감됐고,
+        10km·5km도 정원 순으로 닫힙니다. 춘천 소양강마라톤은 08:00에 열어 선착순 3,000명을 받고, 신청과 동시에 결제가 이뤄집니다.</li>
+      <li><b>결제까지 끝나야 접수가 완료됩니다.</b> 무통장 입금 대회(합천 10km·5km 등)는 입금 확인 순서로 확정되기 때문에,
+        신청만 해 두고 입금을 미루면 순번이 밀립니다.</li>
+      <li><b>추첨 대회는 '결과 발표일 + 결제 마감일'을 함께 캘린더에 넣어야 합니다.</b> 베를린은 추첨 결과 발표 뒤 당첨자에게
+        참가비(215유로)가 자동 청구되고, 시카고는 결과 발표 후 정해진 시각까지 직접 결제해야 참가가 확정됩니다.
+        당첨 메일을 놓치면 자리가 그대로 사라집니다.</li>
+      <li><b>2차·추가 접수는 취소분에서 나옵니다.</b> 대구마라톤과 인천 K-마라톤처럼 정규 접수가 끝난 뒤 취소·미입금분을
+        다시 푸는 대회가 있습니다. 마감일이 공개되지 않고 환불도 되지 않는 경우가 많으니, 일정이 확실할 때만 신청하세요.</li>
+      <li><b>접수 창이 열리기 전에 계정과 결제수단을 준비하세요.</b> 러너블 같은 접수 대행 사이트는 회원가입·본인인증·카드 등록
+        단계를 거칩니다. 오픈 5분 전에 몰려서 가입하면 정원이 먼저 차는 일이 생깁니다.</li>
+    </ul>
+
+    <h3>3. 해외 8대 메이저에 참가하는 4가지 방법</h3>
+    <ol class="guide-list guide-list--num">
+      <li><b>일반 추첨(Ballot)</b> — 가장 저렴하지만 확률이 낮습니다. 2027 시즌은 도쿄·런던·케이프타운·시드니·베를린·시카고 추첨이
+        이미 마감됐고, 뉴욕은 2027년 2월 3일~24일(미국 동부시간)에 열려 3월 3일 결과가 발표됩니다.</li>
+      <li><b>기록 자격(Time Qualifier / Boston Qualifier)</b> — 보스턴은 나이·성별별 기준 기록(BQ)을 넘겨야 신청할 수 있고,
+        기준을 넘겨도 신청이 몰리면 더 빠른 기록 순으로 잘립니다. 뉴욕도 NYRR 공인 기록이 아닌 풀마라톤 기록으로 보장 엔트리를
+        신청하는 Time Qualifiers 제도를 운영합니다(2027년 2월 3일~10일).</li>
+      <li><b>자선 엔트리(Charity place)</b> — 도쿄·런던 등은 추첨이 끝난 뒤에도 자선 단체를 통해 참가 자리를 얻을 수 있습니다.
+        대신 최소 모금액이 정해져 있어 참가비보다 큰 비용이 듭니다.</li>
+      <li><b>공식 여행사 패키지 / 버추얼 참가</b> — 항공·숙박이 묶인 공식 여행사 상품으로 확정 자리를 살 수 있고,
+        도쿄처럼 버추얼 마라톤 완주자에게 다음 해 출주권 추첨 기회를 주는 대회도 있습니다.</li>
+    </ol>
+
+    <h3>4. 기록증·자격 기준에서 걸리는 부분</h3>
+    <p>
+      풀코스는 대회마다 요구하는 기록 증빙이 다릅니다. 인천 K-마라톤 풀코스는 하프 2시간 20분 이내 또는 풀 5시간 이내
+      공식 기록증을 대회 전까지 제출해야 하고, 제출 기한이 지나면 참가가 취소될 수 있습니다. 기록증은 대회 홈페이지에서
+      발급되는 <b>공식 기록증</b>이어야 하고, 러닝 앱 캡처는 인정되지 않는 경우가 많습니다.
+    </p>
+    <p>
+      해외 대회는 기록 자격에 <b>코스 공인</b>과 <b>측정 연도</b> 조건이 붙습니다. 보스턴 BQ는 공인 코스에서 세운 기록만 인정되고,
+      뉴욕 Time Qualifier도 정해진 기간 안에 세운 기록만 받습니다. 기록을 노린다면 기록 인증 대회에서 언제 어떤 코스를 뛰었는지
+      미리 정리해 두는 편이 안전합니다.
+    </p>
+
+    <h3>5. 코스 선택 — 자전거도로·고도·기상</h3>
+    <p>
+      마라톤 레이더는 각 대회 카드에 <b>🚲 자전거도로 포함</b> / <b>🏙️ 일반 도로</b> / <b>❔ 코스 미확인</b> 표시를 붙입니다.
+      우이천·중랑천 자전거도로를 달리는 고구려마라톤처럼 자전거도로 구간이 섞인 코스는 노면 폭이 좁고 보행자·자전거와
+      마주칠 수 있어, 처음 풀코스에 도전하거나 기록을 노리는 러너에게는 불리할 수 있습니다. 반대로 도심 도로를 완전히 통제하는
+      서울·대구·베를린·시카고는 넓은 차로를 그대로 쓰기 때문에 페이스를 잡기 쉽습니다.
+    </p>
+    <p>
+      고도와 기상도 함께 보세요. 베를린과 시카고는 평지로 알려져 기록 단축에 유리하고, 보스턴은 후반 내리막과 업힐이 반복되며,
+      케이프타운·시드니는 남반구라 5월·8월이 각각 가을·겨울 시즌입니다. 3월 국내 대회는 아침 기온이 낮고 바람이 강해
+      대기 시간의 방한 준비가 필요합니다. 대회 2주 전부터는 기상청 예보와 대회 공지의 출발 시간·교통통제를 함께 확인하세요.
+    </p>
+
+    <h3>6. 접수 전 확인 체크리스트</h3>
+    <ul class="guide-list">
+      <li>대회 공식 홈페이지의 <b>모집 요강</b>에서 종목·참가비·정원·자격 요건 확인</li>
+      <li>접수 오픈 시각과 마감 시각을 <b>한국시간 기준</b>으로 캘린더에 등록(해외 대회는 시차 주의)</li>
+      <li>결제 수단(국내 카드·해외 결제 가능 카드)과 접수 대행 사이트 계정 미리 준비</li>
+      <li>기록증·건강진단서 등 제출 서류의 <b>제출 기한</b> 확인</li>
+      <li>환불 규정과 취소 마감일 확인 — 대부분 접수 마감 후에는 환불이 어렵습니다</li>
+      <li>숙소·교통편은 대회 공지 후 확정(출발 지점과 가까운 숙소가 먼저 마감됩니다)</li>
+    </ul>
+
+    <h3>자주 묻는 질문(FAQ)</h3>
+    <dl class="faq">
+      <dt>Q. 2027 마라톤 일정은 언제 확정되나요?</dt>
+      <dd>국내 대회는 보통 대회 6개월~1년 전에 대회일이 공지되고, 접수는 3~6개월 전에 열립니다. 경주국제마라톤·춘천마라톤·JTBC 서울마라톤·
+        서울하프마라톤은 아직 2027 일정이 발표되지 않아 카드에 '일정 미발표'로 표시하고, 공식 발표가 나오면 바로 반영합니다.</dd>
+      <dt>Q. 접수 상태는 어떤 기준으로 표시되나요?</dt>
+      <dd>오늘 날짜를 기준으로 접수 시작일과 마감일을 비교해 접수중 / 접수임박(14일 내) / 접수예정 / 마감 / 일정 미발표로 자동 계산합니다.
+        주최 측이 기간을 바꾸면 공식 공지 확인 후 데이터를 갱신합니다.</dd>
+      <dt>Q. 이미 마감된 대회에 들어갈 방법이 있나요?</dt>
+      <dd>국내 대회는 취소·미입금분 추가 접수(대구·인천 K 등), 해외 메이저는 자선 엔트리·공식 여행사 패키지·기록 자격·버추얼 참가
+        같은 경로가 남아 있습니다. 대회별 카드의 접수 안내와 공식 홈페이지를 함께 확인하세요.</dd>
+      <dt>Q. '자전거도로 포함 코스 제외' 필터는 무엇인가요?</dt>
+      <dd>코스에 강변·하천 자전거도로가 포함된 것으로 확인된 대회를 목록에서 숨기는 필터입니다. 코스가 아직 공개되지 않아 확인할 수 없는
+        대회(❔)는 걸러내지 않고 그대로 보여 줍니다.</dd>
+      <dt>Q. 대회 일정을 캘린더에 넣을 수 있나요?</dt>
+      <dd>각 대회 상세 화면에서 대회일을 구글 캘린더에 추가하거나 .ics 파일로 내려받을 수 있습니다. 접수 시작일도 알림 30분 전으로
+        설정된 일정으로 저장할 수 있어, 선착순 대회의 오픈 시각을 놓치지 않는 데 유용합니다.</dd>
+      <dt>Q. 별점과 리뷰는 누가 쓰나요?</dt>
+      <dd>방문한 러너가 직접 남긴 별점(1~5점)과 한줄평입니다. 대회별 평균 별점과 리뷰 수를 카드에서 보고, 상세 화면에서 새 리뷰를 남길 수 있습니다.
+        운영자가 대회를 평가해 넣는 점수가 아닙니다.</dd>
+      <dt>Q. 참가비와 일정이 바뀌면 어떻게 되나요?</dt>
+      <dd>본 사이트는 주최 기관과 무관한 정보 정리 서비스입니다. 접수 일정·참가비·코스는 주최 측 사정으로 바뀔 수 있으니,
+        신청 전 반드시 대회 공식 홈페이지에서 최종 확인하세요.</dd>
+    </dl>
+  </section>
 </main>
 
 <footer class="app-footer">
@@ -383,19 +845,8 @@
   <p class="footer-meta">일정 기준일 2026-12-10 · 접수 상태는 오늘 날짜로 자동 계산됩니다.</p>
   <p class="footer-meta">리뷰·별점은 방문자가 직접 작성한 내용입니다.</p>
   <p class="footer-caution">접수 일정·참가비는 주최 측 사정으로 바뀔 수 있으니, 신청 전 반드시 공식 홈페이지에서 확인하세요. 본 사이트는 주최 기관과 무관합니다.</p>
-  <p class="footer-links"><a href="#listSection">일정 보기</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="https://github.com/gazuang10/marathon-radar/issues" target="_blank" rel="noopener">문의</a></p>
+  <p class="footer-links"><a href="#listSection">일정 보기</a> · <a href="#guide">접수·코스 가이드</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="https://github.com/gazuang10/marathon-radar/issues" target="_blank" rel="noopener">문의</a></p>
 </footer>
-
-<aside class="ad-slot ad-sticky" data-ad="sticky" aria-label="광고">
-  <div class="ad-card ad-card--sticky">
-    <div class="ad-card-body">
-      <span class="ad-tag">AD · 마라톤 준비물</span>
-      <strong>접수 전에 챙기는 러닝용품 10% 할인</strong>
-    </div>
-    <span class="ad-cta">보기</span>
-  </div>
-  <button class="ad-close" id="adClose" type="button" aria-label="하단 광고 닫기">✕</button>
-</aside>
 
 <!-- ── 상세 모달 (바텀시트) ──────────────────────────── -->
 <div class="sheet-backdrop" id="backdrop" hidden></div>

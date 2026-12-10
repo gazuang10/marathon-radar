@@ -12,7 +12,6 @@
   var DAY_MS = 24 * 60 * 60 * 1000;
   var SOON_DAYS = 14;
 
-  var STORE_ADS = 'mr.ads';
   var STORE_THEME = 'mr.theme';
 
   var STATUS_META = {
@@ -543,24 +542,11 @@
         listView.hidden = false;
         timelineView.hidden = true;
         listView.innerHTML = sorted.map(function (race) { return cardHTML(race, now); }).join('');
-        // 인피드 광고를 3번째 카드 뒤에 삽입 (애드센스 인피드 위치)
-        var feed = document.querySelector('.ad-slot--feed');
-        var feedHome = $('feedHome');
-        if (feed) {
-          if (listView.children.length > 2) {
-            if (listView.children[2] !== feed) listView.insertBefore(feed, listView.children[2]);
-          } else if (feedHome && feed.parentNode !== feedHome) {
-            feedHome.appendChild(feed);
-          }
-        }
+        // 애드센스 인피드 광고를 넣을 때는 index.html의 주석 위치에 광고 단위를 배치합니다.
       } else {
         listView.hidden = true;
         timelineView.hidden = false;
         timelineView.innerHTML = timelineHTML(sorted, now);
-        // 타임라인에서는 인피드 광고를 목록 아래 원위치로
-        var feedEl = document.querySelector('.ad-slot--feed');
-        var home = $('feedHome');
-        if (feedEl && home && feedEl.parentNode !== home) home.appendChild(feedEl);
       }
     }
     syncControls();
@@ -1294,15 +1280,6 @@
     if (meta) meta.setAttribute('content', theme === 'light' ? '#f3f4ef' : '#0a0c10');
   }
 
-  function setAds(on, persist) {
-    document.body.classList.toggle('ads-off', !on);
-    var btn = $('adToggle');
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.innerHTML = '<span class="ad-toggle-dot" aria-hidden="true"></span>'
-      + '<span class="ad-toggle-label">광고 미리보기 <b>' + (on ? 'ON' : 'OFF') + '</b></span>';
-    if (persist) store(STORE_ADS, on ? '1' : '0');
-  }
-
   /* ── 이벤트 연결 ──────────────────────────────────────── */
   function bindEvents() {
     document.querySelectorAll('.seg-btn').forEach(function (btn) {
@@ -1463,16 +1440,6 @@
       }
     });
 
-    $('adToggle').addEventListener('click', function () {
-      var on = document.body.classList.contains('ads-off');
-      setAds(on, true);
-    });
-
-    $('adClose').addEventListener('click', function () {
-      var sticky = document.querySelector('.ad-sticky');
-      if (sticky) sticky.hidden = true;
-    });
-
     $('themeBtn').addEventListener('click', function () {
       var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       applyTheme(next);
@@ -1491,9 +1458,6 @@
     var savedTheme = store(STORE_THEME);
     var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
     applyTheme(savedTheme || (prefersLight ? 'light' : 'dark'));
-
-    var savedAds = store(STORE_ADS);
-    setAds(savedAds === null ? false : savedAds === '1', false);
 
     bindEvents();
     render();
