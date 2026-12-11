@@ -234,8 +234,13 @@
       return c.start <= now && (!c.end || c.end >= now);
     });
     if (openNow.length) {
+      // 마감일이 공개된 접수를 먼저, 마감이 가까운 순으로. 마감일 미정 대회는 대회일이 가까운 순으로 뒤에 둡니다.
       openNow.sort(function (a, b) {
-        return (a.end ? a.end.getTime() : a.start.getTime()) - (b.end ? b.end.getTime() : b.start.getTime());
+        var ae = a.end ? a.end.getTime() : Infinity;
+        var be = b.end ? b.end.getTime() : Infinity;
+        if (ae !== be) return ae - be;
+        var ad = parseLocal(a.race.date), bd = parseLocal(b.race.date);
+        return (ad ? ad.getTime() : Infinity) - (bd ? bd.getTime() : Infinity);
       });
       return { type: 'open', item: openNow[0] };
     }
