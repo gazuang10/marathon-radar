@@ -519,6 +519,12 @@ html[data-theme="light"] .hero-lanes {
 .race-card.is-soon { --pill: var(--orange); }
 .race-card.is-upcoming { --pill: var(--blue); }
 .race-card.is-closed { --pill: var(--red-line); }
+/* 마감된 대회 카드의 종목 칩도 붉게 */
+.race-card.is-closed .course-chip {
+  color: var(--red-ink);
+  border-color: var(--red-line);
+  background: var(--red-soft);
+}
 .race-card.is-tba { --pill: rgba(139, 149, 165, 0.3); border-style: dashed; }
 
 .card-top { display: flex; align-items: flex-start; gap: 10px; }
