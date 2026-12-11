@@ -1143,27 +1143,33 @@ html[data-theme="light"] .hero-lanes {
   .app-main { padding: 20px 28px 12px; }
 
   /* 히어로를 낮추고 첫 화면에서 바로 목록이 보이도록 */
-  .hero { padding: 20px 24px 18px; }
+  .hero { padding: 17px 24px 15px; }
   .hero-top { align-items: flex-end; }
   .hero-title { font-size: 27px; max-width: 34ch; }
   .hero-sub { font-size: 13px; margin-top: 6px; max-width: 62ch; }
-  .hero-dday { font-size: 44px; }
-  .hero-stats { margin-top: 12px; }
+  .hero-dday { font-size: 40px; }
+  .hero-stats { margin-top: 10px; }
   .hero-stat { padding: 9px 12px; }
 
-  /* 필터는 화면 폭에 맞춘 카드로 */
+  /* 필터는 화면 폭에 맞춘 카드로, 한 줄에 최대한 모아 첫 화면에서 목록이 보이게 */
   .filter-wrap {
-    margin: 14px 0 12px;
-    padding: 10px 14px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin: 12px 0 12px;
+    padding: 10px 14px 11px;
     border: 1px solid var(--line);
     border-radius: 18px;
     top: calc(var(--header-h) + env(safe-area-inset-top) + 10px);
   }
-  .chip-row { padding: 8px 0 0; }
-  .chip-row--courses { padding-top: 6px; }
-  .search-row { margin-top: 8px; }
-  .search { height: 42px; }
-  .sort-select { height: 42px; max-width: 150px; }
+  .filter-wrap .seg { flex: 0 0 320px; }
+  .chip-row { padding: 0; overflow: visible; flex: 0 1 auto; }
+  .chip-row--courses, .chip-row--bike { padding-top: 0; }
+  .chip { padding: 7px 12px; font-size: 12px; }
+  .search-row { flex: 1 1 320px; margin-top: 0; min-width: 240px; }
+  .search { height: 40px; }
+  .sort-select { height: 40px; max-width: 150px; }
 
   /* 대회 목록은 3열 그리드로 한눈에 */
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
