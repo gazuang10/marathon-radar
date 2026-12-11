@@ -31,6 +31,9 @@
   --star-soft: rgba(255, 201, 60, 0.14);
   --star-line: rgba(255, 201, 60, 0.42);
   --danger: #ff7a69;
+  --red-ink: #ff7b72;
+  --red-soft: rgba(255, 88, 80, 0.16);
+  --red-line: rgba(255, 88, 80, 0.42);
   --radius-lg: 22px;
   --radius: 16px;
   --radius-sm: 12px;
@@ -63,6 +66,9 @@ html[data-theme="light"] {
   --star-soft: rgba(217, 155, 0, 0.14);
   --star-line: rgba(217, 155, 0, 0.42);
   --danger: #c0392b;
+  --red-ink: #c62828;
+  --red-soft: rgba(220, 38, 38, 0.10);
+  --red-line: rgba(220, 38, 38, 0.30);
   --shadow: 0 20px 40px -28px rgba(20, 30, 40, 0.35);
   color-scheme: light;
 }
@@ -512,7 +518,7 @@ html[data-theme="light"] .hero-lanes {
 .race-card.is-open { --pill: var(--accent); }
 .race-card.is-soon { --pill: var(--orange); }
 .race-card.is-upcoming { --pill: var(--blue); }
-.race-card.is-closed { --pill: rgba(139, 149, 165, 0.55); }
+.race-card.is-closed { --pill: var(--red-line); }
 .race-card.is-tba { --pill: rgba(139, 149, 165, 0.3); border-style: dashed; }
 
 .card-top { display: flex; align-items: flex-start; gap: 10px; }
@@ -603,10 +609,13 @@ html[data-theme="light"] .hero-lanes {
   border-color: color-mix(in srgb, var(--accent-text) 38%, transparent);
 }
 .course-chip.is-closed {
-  opacity: 0.55;
-  border-style: dashed;
+  color: var(--red-ink);
+  background: var(--red-soft);
+  border-color: var(--red-line);
+  border-style: solid;
   text-decoration: line-through;
   text-decoration-thickness: 1px;
+  text-decoration-color: var(--red-line);
 }
 
 /* 코스 자전거도로 뱃지 */
@@ -684,7 +693,8 @@ html[data-theme="light"] .hero-lanes {
 .st-open::before { background: var(--accent-ink); opacity: 0.55; }
 .st-soon { color: var(--orange); background: var(--orange-soft); border: 1px solid rgba(255, 122, 69, 0.3); }
 .st-upcoming { color: var(--blue); background: var(--blue-soft); border: 1px solid transparent; }
-.st-closed { color: var(--muted); background: var(--gray-soft); }
+.st-closed { color: var(--red-ink); background: var(--red-soft); border: 1px solid var(--red-line); }
+.st-closed::before { background: var(--red-ink); opacity: 0.9; }
 .st-tba { color: var(--muted); background: transparent; border: 1px dashed var(--line-strong); }
 
 .reg-hint {

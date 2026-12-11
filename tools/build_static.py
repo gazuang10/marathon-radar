@@ -325,9 +325,9 @@ def table_rows(races):
             '<td><b>' + esc(race.get('shortName') or race.get('name')) + '</b><br><span class="tbl-sub">'
             + esc(race.get('city')) + ' · ' + esc(race.get('tier')) + '</span></td>'
             '<td>' + esc(date_text) + '</td>'
-            '<td>' + esc(course_table_text(race)) + '</td>'
+            '<td>' + esc(course_table_text(race)).replace('(마감)', '<span class="tbl-closed">(마감)</span>') + '</td>'
             '<td><span class="tbl-bike">' + esc(BIKE_META.get(race.get('bikePath'), BIKE_META['unknown'])['label']) + '</span></td>'
-            '<td>' + esc(reg_text) + '</td>'
+            '<td class="tbl-reg' + (' is-closed' if status == 'closed' else '') + '">' + esc(reg_text) + '</td>'
             '<td><span class="status-pill ' + meta['cls'] + '">' + esc(meta['label']) + '</span></td>'
             '</tr>'
         )
