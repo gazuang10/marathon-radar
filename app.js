@@ -294,9 +294,11 @@
         else when = fmtMDW(item.start);
 
         ddayEl.textContent = 'D-' + diff;
-        titleEl.textContent = when + ' ' + fmtHM(item.start) + '! 2027 ' + name + ' ' + course + ' ' + label;
-        subEl.textContent = fmtDate(item.start) + ' ' + fmtTime(item.start) + ' 시작'
-          + (item.end ? ' ~ ' + fmtMDW(item.end) + ' ' + fmtTime(item.end) : '')
+        titleEl.textContent = when + (item.reg.timeTba ? '' : ' ' + fmtHM(item.start)) + '! 2027 ' + name + ' ' + course + ' ' + label;
+        subEl.textContent = (item.reg.timeTba
+            ? fmtDate(item.start) + ' 접수 시작 (시작 시각 미공지)'
+            : fmtDate(item.start) + ' ' + fmtTime(item.start) + ' 시작'
+              + (item.end ? ' ~ ' + fmtMDW(item.end) + ' ' + fmtTime(item.end) : ''))
           + (race.officialLabel ? ' · ' + race.officialLabel : '');
       }
     }
@@ -325,7 +327,7 @@
         if (!t || t <= now) return;
         var diff = dayDiff(t, now);
         if (diff > 120) return;
-        items.push({ at: t, text: fmtMDW(t) + ' ' + fmtTime(t) + ' · ' + (race.shortName || race.name) + ' ' + d.label, diff: diff });
+        items.push({ at: t, text: fmtMDW(t) + (d.timeTba ? '' : ' ' + fmtTime(t)) + ' · ' + (race.shortName || race.name) + ' ' + d.label, diff: diff });
       });
     });
     items.sort(function (a, b) { return a.at - b.at; });
@@ -421,15 +423,17 @@
         ? ' · ' + courseLabel(race.closedCourses.join(' · ')) + ' 마감' : '';
       return {
         text: courseLabel(ev.reg.course) + ' ' + ev.reg.label + ' 진행 중 · '
-          + (ev.end ? fmtMDW(ev.end) + ' ' + fmtTime(ev.end) + ' 마감' : '마감일 미정')
+          + (ev.end
+              ? fmtMDW(ev.end) + (ev.reg.timeTba ? '' : ' ' + fmtTime(ev.end)) + ' 마감'
+              : '마감일 미정')
           + (dEnd !== null ? ' (D-' + dEnd + ')' : '') + closedNote,
         urgent: dEnd !== null && dEnd <= 3
       };
     }
     var dStart = dayDiff(ev.start, now);
     return {
-      text: courseLabel(ev.reg.course) + ' ' + ev.reg.label + ' · '
-        + fmtMDW(ev.start) + ' ' + fmtTime(ev.start) + ' 시작 (D-' + dStart + ')',
+      text: courseLabel(ev.reg.course) + ' ' + ev.reg.label + ' · ' + fmtMDW(ev.start)
+        + (ev.reg.timeTba ? ' 시작 (시작 시각 미공지 · D-' + dStart + ')' : ' ' + fmtTime(ev.start) + ' 시작 (D-' + dStart + ')'),
       urgent: dStart <= 3
     };
   }
@@ -666,17 +670,30 @@
 
   function regGcalUrl(race, reg) {
     var s = parseLocal(reg.start);
+    var title = '⏰ ' + race.shortName + ' ' + courseLabel(reg.course) + ' ' + reg.label;
+    var details = '접수 시작: ' + fmtDate(s) + (reg.timeTba ? ' (시작 시각 미공지)' : ' ' + fmtTime(s)) + '\n'
+      + (reg.end
+          ? '접수 마감: ' + fmtDate(parseLocal(reg.end)) + (reg.timeTba ? '' : ' ' + fmtTime(parseLocal(reg.end))) + '\n'
+          : '')
+      + (reg.note ? reg.note + '\n' : '')
+      + (race.officialUrl ? '공식: ' + race.officialUrl : '');
+    if (reg.timeTba) {
+      return gcalUrl({
+        allDay: true,
+        start: s,
+        title: title,
+        details: details,
+        location: race.officialLabel || ''
+      });
+    }
     var startISO = fmtShort(s) + 'T' + fmtTime(s);
     var endISO = fmtShort(s) + 'T' + fmtTime(new Date(s.getTime() + 30 * 60 * 1000));
     return gcalUrl({
       allDay: false,
       startISO: startISO,
       endISO: endISO,
-      title: '⏰ ' + race.shortName + ' ' + courseLabel(reg.course) + ' ' + reg.label,
-      details: '접수 시작: ' + fmtDate(s) + ' ' + fmtTime(s) + '\n'
-        + (reg.end ? '접수 마감: ' + fmtDate(parseLocal(reg.end)) + ' ' + fmtTime(parseLocal(reg.end)) + '\n' : '')
-        + (reg.note ? reg.note + '\n' : '')
-        + (race.officialUrl ? '공식: ' + race.officialUrl : ''),
+      title: title,
+      details: details,
       location: race.officialLabel || ''
     });
   }
@@ -727,18 +744,30 @@
     ];
 
     if (reg) {
-      var s = kstUtcStamp(reg.start);
       var sDate = parseLocal(reg.start);
-      var endDate = new Date(sDate.getTime() + 30 * 60 * 1000);
-      lines.push('DTSTART:' + s);
-      lines.push('DTEND:' + kstUtcStamp(fmtShort(endDate) + 'T' + fmtTime(endDate)));
       lines.push('SUMMARY:' + icsEscape('⏰ ' + race.shortName + ' ' + courseLabel(reg.course) + ' ' + reg.label));
-      lines.push('DESCRIPTION:' + icsEscape('접수 시작: ' + fmtDate(sDate) + ' ' + fmtTime(sDate)
-        + (reg.end ? ' / 마감: ' + fmtDate(parseLocal(reg.end)) + ' ' + fmtTime(parseLocal(reg.end)) : '')
-        + (reg.note ? ' / ' + reg.note : '')
-        + (race.officialUrl ? ' / ' + race.officialUrl : '')));
-      lines.push('LOCATION:' + icsEscape(race.officialLabel || ''));
-      lines.push('BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape(race.shortName + ' 접수 시작 30분 전'), 'END:VALARM');
+      if (reg.timeTba) {
+        // 시작 시각이 공지되지 않은 접수는 종일 일정으로 저장합니다.
+        lines.push('DTSTART;VALUE=DATE:' + ymd(sDate));
+        lines.push('DTEND;VALUE=DATE:' + ymd(addDays(sDate, 1)));
+        lines.push('DESCRIPTION:' + icsEscape('접수 시작: ' + fmtDate(sDate) + ' (시작 시각 미공지)'
+          + (reg.end ? ' / 마감: ' + fmtDate(parseLocal(reg.end)) : '')
+          + (reg.note ? ' / ' + reg.note : '')
+          + (race.officialUrl ? ' / ' + race.officialUrl : '')));
+        lines.push('LOCATION:' + icsEscape(race.officialLabel || ''));
+        lines.push('BEGIN:VALARM', 'TRIGGER:PT9H', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape(race.shortName + ' 접수 시작일'), 'END:VALARM');
+      } else {
+        var s = kstUtcStamp(reg.start);
+        var endDate = new Date(sDate.getTime() + 30 * 60 * 1000);
+        lines.push('DTSTART:' + s);
+        lines.push('DTEND:' + kstUtcStamp(fmtShort(endDate) + 'T' + fmtTime(endDate)));
+        lines.push('DESCRIPTION:' + icsEscape('접수 시작: ' + fmtDate(sDate) + ' ' + fmtTime(sDate)
+          + (reg.end ? ' / 마감: ' + fmtDate(parseLocal(reg.end)) + ' ' + fmtTime(parseLocal(reg.end)) : '')
+          + (reg.note ? ' / ' + reg.note : '')
+          + (race.officialUrl ? ' / ' + race.officialUrl : '')));
+        lines.push('LOCATION:' + icsEscape(race.officialLabel || ''));
+        lines.push('BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape(race.shortName + ' 접수 시작 30분 전'), 'END:VALARM');
+      }
     } else {
       var d = parseLocal(race.date);
       lines.push('DTSTART;VALUE=DATE:' + ymd(d));
@@ -1120,8 +1149,9 @@
 
     return '<div class="reg-item' + (isLive ? ' is-live' : '') + (isNext && dStart <= SOON_DAYS ? ' is-next' : '') + '">'
       + '<div class="reg-item-top"><strong>' + esc(courseLabel(reg.course)) + ' · ' + esc(reg.label) + '</strong>' + badge + '</div>'
-      + '<div class="reg-item-when">' + esc(fmtDate(s)) + ' ' + esc(fmtTime(s))
-      + (e ? ' ~ ' + esc(fmtMDW(e)) + ' ' + esc(fmtTime(e)) : ' ~ 마감일 미정') + '</div>'
+      + '<div class="reg-item-when">' + (reg.timeTba
+          ? esc(fmtDate(s)) + ' 접수 시작 · 시작 시각 미공지 (공식 공지 확인)'
+          : esc(fmtDate(s)) + ' ' + esc(fmtTime(s)) + (e ? ' ~ ' + esc(fmtMDW(e)) + ' ' + esc(fmtTime(e)) : ' ~ 마감일 미정')) + '</div>'
       + (reg.note ? '<div class="reg-item-note">' + esc(reg.note) + '</div>' : '')
       + '<div class="reg-item-actions">'
       +   '<a class="mini-btn" href="' + esc(regGcalUrl(race, reg)) + '" target="_blank" rel="noopener">📅 접수일 캘린더 추가</a>'
@@ -1161,7 +1191,7 @@
       var t = parseLocal(d.at);
       return '<div class="reg-item"><div class="reg-item-top"><strong>' + esc(d.label) + '</strong>'
         + '<span class="status-pill ' + (t > now ? 'st-soon' : 'st-closed') + '">' + (t > now ? 'D-' + dayDiff(t, now) : '종료') + '</span></div>'
-        + '<div class="reg-item-when">' + esc(fmtDate(t)) + ' ' + esc(fmtTime(t)) + '</div></div>';
+        + '<div class="reg-item-when">' + esc(fmtDate(t)) + (d.timeTba ? '' : ' ' + esc(fmtTime(t))) + '</div></div>';
     }).join('');
 
     var fees = (race.fees || []).length

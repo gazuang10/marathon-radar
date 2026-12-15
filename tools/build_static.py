@@ -18,7 +18,7 @@ import esprima
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'races.js')
-NOW = dt.datetime(2026, 12, 11, 15, 0, 0)
+NOW = dt.datetime(2026, 12, 15, 9, 45, 0)
 WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
 
 STATUS_META = {
@@ -226,16 +226,22 @@ def reg_line(race):
     if ev['kind'] == 'open':
         d_end = day_diff(ev['end']) if ev['end'] else None
         text = course_label(ev['reg'].get('course')) + ' ' + ev['reg'].get('label', '') + ' 진행 중 · '
-        text += (fmt_mdw(ev['end']) + ' ' + fmt_time(ev['end']) + ' 마감') if ev['end'] else '마감일 미정'
+        if ev['end']:
+            text += fmt_mdw(ev['end']) + ('' if ev['reg'].get('timeTba') else ' ' + fmt_time(ev['end'])) + ' 마감'
+        else:
+            text += '마감일 미정'
         if d_end is not None:
             text += ' (D-%d)' % d_end
         if race.get('closedCourses'):
             text += ' · ' + course_label(' · '.join(race['closedCourses'])) + ' 마감'
         return {'text': text, 'urgent': d_end is not None and d_end <= 3}
     d_start = day_diff(ev['start'])
+    if ev['reg'].get('timeTba'):
+        when = fmt_mdw(ev['start']) + ' 시작 (시작 시각 미공지 · D-%d)' % d_start
+    else:
+        when = fmt_mdw(ev['start']) + ' ' + fmt_time(ev['start']) + ' 시작 (D-%d)' % d_start
     return {
-        'text': course_label(ev['reg'].get('course')) + ' ' + ev['reg'].get('label', '') + ' · '
-                + fmt_mdw(ev['start']) + ' ' + fmt_time(ev['start']) + ' 시작 (D-%d)' % d_start,
+        'text': course_label(ev['reg'].get('course')) + ' ' + ev['reg'].get('label', '') + ' · ' + when,
         'urgent': d_start <= 3,
     }
 
