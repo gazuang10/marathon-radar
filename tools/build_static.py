@@ -18,7 +18,7 @@ import esprima
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'races.js')
-NOW = dt.datetime(2026, 12, 15, 9, 45, 0)
+NOW = dt.datetime(2026, 12, 16, 9, 45, 0)
 WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
 
 STATUS_META = {
@@ -238,6 +238,9 @@ def reg_line(race):
     d_start = day_diff(ev['start'])
     if ev['reg'].get('timeTba'):
         when = fmt_mdw(ev['start']) + ' 시작 (시작 시각 미공지 · D-%d)' % d_start
+    elif ev['end'] and ev['end'].date() == ev['start'].date() and ev['end'] > ev['start']:
+        # 하루 안에서 시작·마감 시각이 모두 확정된 접수는 시간 범위로 표시
+        when = fmt_mdw(ev['start']) + ' ' + fmt_time(ev['start']) + '~' + fmt_time(ev['end']) + ' 접수 (D-%d)' % d_start
     else:
         when = fmt_mdw(ev['start']) + ' ' + fmt_time(ev['start']) + ' 시작 (D-%d)' % d_start
     return {
