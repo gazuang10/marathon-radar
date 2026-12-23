@@ -18,7 +18,7 @@ import esprima
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'races.js')
-NOW = dt.datetime(2026, 12, 16, 9, 45, 0)
+NOW = dt.datetime(2026, 12, 23, 9, 45, 0)
 WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
 
 STATUS_META = {
