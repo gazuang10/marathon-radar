@@ -1,12 +1,12 @@
 /* 마라톤 레이더 — 오프라인 캐시 (PWA) */
-const CACHE = 'marathon-radar-v17';
+const CACHE = 'marathon-radar-v18';
 const ASSETS = [
   './',
   './index.html',
   './privacy.html',
-  './styles.css?v=17',
-  './app.js?v=17',
-  './data/races.js?v=17',
+  './styles.css?v=18',
+  './app.js?v=18',
+  './data/races.js?v=18',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
